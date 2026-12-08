@@ -81,7 +81,24 @@ export function cutParkRoad(city,route,dem){
  // Lower the baked asphalt, railings and paint with exactly the same profile.
  city.updateMatrixWorld(true);const v=new T.Vector3();
  city.traverse(o=>{
-  if(!o.isMesh||!o.name.startsWith('SM_ParkDrive_'))return;
+  if(!o.isMesh)return;
+  if(/^SM_(OSM_Hakone_Roads|Context_Centerlines)/.test(o.name)){
+   // The fictional ridge replaces the mapped street grid. Keep the approach
+   // in the valley and the separately modeled switchbacks on the hillside.
+   const g=o.geometry,p=g.attributes.position,index=g.index,keep=[];
+   const count=index?.count??p.count;
+   const center=new T.Vector3();
+   for(let i=0;i<count;i+=3){
+    const a=index?index.getX(i):i,b=index?index.getX(i+1):i+1,c=index?index.getX(i+2):i+2;
+    center.fromBufferAttribute(p,a).add(v.fromBufferAttribute(p,b)).add(v.fromBufferAttribute(p,c))
+     .multiplyScalar(1/3).applyMatrix4(o.matrixWorld);
+    const radius=Math.hypot(center.x-2260,(center.z-350)*.78);
+    if(radius>550||center.y<690)keep.push(a,b,c);
+   }
+   if(keep.length<count)g.setIndex(keep);
+   return;
+  }
+  if(!o.name.startsWith('SM_ParkDrive_'))return;
   const g=o.geometry,p=g.attributes.position,inv=o.matrixWorld.clone().invert();
   for(let i=0;i<p.count;i++){
    v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);

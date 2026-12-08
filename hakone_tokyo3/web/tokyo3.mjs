@@ -9,7 +9,7 @@ import {oldShoreFacades,oldShoreLights} from './shore_housing.mjs';
 import {trimParkCars,parkFleet} from './park_fleet.mjs';
 import {constructionYard} from './construction_yard.mjs?v=yard-frontage2';
 import {centralSubway} from './central_subway.mjs';
-import {cutParkRoad,seatDrivePiers} from './park_road_cut.mjs?v=court-inset1';
+import {cutParkRoad,seatDrivePiers} from './park_road_cut.mjs?v=ridge-roads2';
 import {hakoneSunDay} from './hakone_sun.mjs';
 import {skyBirds} from './sky_birds.mjs';
 import {plantBakedWoodland,loadWoodland,seatWoodland} from './woodland_forms.mjs';
