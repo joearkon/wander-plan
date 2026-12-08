@@ -27,7 +27,7 @@ Tokyo-III from *Neon Genesis Evangelion* opens Wander Plan’s anime recreation 
 
 In **Sunrise Deployment**, the towers rise above the shop signs. **Angel Invasion** opens on the same skyline at night, then cuts inside a train as the buildings descend past the window. The sequence continues underground with Unit-01’s launch.
 
-[Visit Tokyo-III](https://shanghai.kunkun1023.xyz/tokyo3?lang=en) · [Animation and design references (Chinese)](docs/tokyo3_anime_shotboard.md) · [Ten camera studies (Chinese)](docs/tokyo3_classic_shots.md)
+[Visit Tokyo-III](https://shanghai.kunkun1023.xyz/tokyo3?lang=en) · [Animation and design references (Chinese)](docs/tokyo3_anime_shotboard.md) · [Eight camera studies (Chinese)](docs/tokyo3_classic_shots.md)
 
 ![From a moving train, the illuminated towers descend behind the nearby rooftops](docs/media/tokyo3_metro_retraction.gif)
 

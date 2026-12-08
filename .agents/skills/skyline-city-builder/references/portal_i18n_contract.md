@@ -6,28 +6,37 @@ All cities in this repository share `web_viewer/skyline_portal.js`. Follow this 
 
 ## 1. Register City in `web_viewer/skyline_portal.js`
 
-Add (or flip `available: true` on) an entry in `CITIES`:
+Add the new city **once** inside `CITIES` **before** coming-soon slots (never duplicate-register in a city's own JS!). Include country/region metadata, unique IATA/code, 16:9 preview image, and single-line `hero` title:
 
 ```js
 {
   id: 'otaru',          // Unique lowercase ID
-  iata: 'CTS',          // Nearest airport IATA code (New Chitose / Sapporo-Otaru)
-  code: 'OTR',          // 3-letter capsule display code
-  route: '/otaru',      // Direct Cloudflare Pages route (requires web_viewer/otaru.html!)
+  country: 'JP',        // Country/region filter code (CN, JP, US, ANIME, etc.)
+  flag: '🇯🇵',
+  countryZh: '日本',
+  countryEn: 'Japan',
+  iata: 'CTS',          // Unique 3-letter airport/station code (do not duplicate HND/PVG!)
+  code: 'OTR',          // 2–3 letter top capsule display code
+  route: '/otaru',      // Direct Cloudflare Pages route
   lat: 43.1977,         // Exact WGS-84 latitude (used for 3D Earth Great-Circle arc!)
   lon: 141.0018,        // Exact WGS-84 longitude
-  tzOffset: 9,          // UTC offset hours (JST = +9)
+  tzOffset: 9,          // UTC offset hours
   tzLabel: 'UTC+9',
   available: true,
-  accent: '#7dd3fc',    // Ice-blue winter accent color
-  zh: { name: '北海道 · 小樽运河', sub: '雪灯之路 × 63 盏煤气灯 × 天狗山雪夜', tag: '已开放' },
-  en: { name: 'Hokkaido · Otaru Canal', sub: 'Snow Light Path × Gas Lamps × Mt. Tengu', tag: 'LIVE' },
+  accent: '#7dd3fc',    // City signature accent color
+  ctaGrad: 'linear-gradient(135deg, #0284c7, #38bdf8)',
+  ctaText: '#f0f9ff',
+  preview: './tex/preview_otaru.jpg', // Clean UI-free 16:9 hero still (< 200 KB)
+  eyebrow: 'O T A R U  ·  H O K K A I D O ,  J A P A N',
+  zh: { name: '北海道 · 小樽雪国', hero: '北海道 · 小樽', short: '小樽', sub: '雪灯运河石造仓库 × 船见坂长焦雪街 × 天狗山红白缆车', tag: '已开放' },
+  en: { name: 'Hokkaido · Otaru', hero: 'Hokkaido · Otaru', short: 'Otaru', sub: 'Winter Snow Canal × Funamizaka Street × Mt. Tengu Ropeway', tag: 'LIVE' },
 }
 ```
 
-### Multi-City Switching Support (When `liveCities.length >= 3`)
-- Update `worldCount` dynamically from `CITIES.filter(c => c.available).length` (e.g., `3 城已通航` / `3 CITIES LIVE`) instead of hardcoding `2`.
-- In the top-bar Hover Boarding Pass (`#sp-boarding-pass`), when there are 2+ other live destinations, render destination selector pills at the top of the boarding pass so users can fly directly from ANY city to ANY other live city (e.g., `Shanghai ↔ Tokyo ↔ Hokkaido Otaru`) with accurate 3D Earth Great-Circle routing!
+### Multi-City Switching & Intro Contract
+- **Bottom Horizontal Cinema Poster Dock (`#sp-world-panel`)**: Automatically rendered by `skyline_portal.js` with dynamic Country/Region filter pills, fullscreen hover crossfade, and dynamic `.intro-title` / `.intro-en` / `.intro-sub` sync. **NEVER override `.sp-world-panel`, `.sp-dest-pill`, `.sp-pass`, or `.sp-dock` in city CSS!**
+- **Top-Left Platform Masthead (`#sp-intro-brand`)**: Automatically mounts `漫游计划 · WANDER PLAN` on every Intro screen; do not duplicate it in city HTML.
+- **Hidden Per-City Intro Buttons**: `skyline_portal.js` hides redundant per-city intro CTA buttons so users click the bottom city cards directly (keep `#btn-start` in DOM so clicking the active card triggers it programmatically).
 - Bump `?v=N` on `<script src="./skyline_portal.js?v=N"></script>` across all city HTML files whenever `skyline_portal.js` changes.
 
 ---
@@ -35,7 +44,7 @@ Add (or flip `available: true` on) an entry in `CITIES`:
 ## 2. Mount Portal in `web_viewer/<slug>.html`
 
 1. Include `<script src="./skyline_portal.js?v=5"></script>` in `<head>`.
-2. **Intro Screen (`#intro`)**: Use the editorial left-aligned split layout (`padding-right: clamp(380px, 32vw, 460px)`) so the right-side **World 3D Destinations Panel** sits cleanly with zero overlap.
+2. **Intro Screen (`#intro`)**: Keep bottom clearance (`padding-bottom: 182px` or `.intro-content { bottom: clamp(192px, 24vh, 248px) }`) so the bottom horizontal Cinema City Poster Dock sits cleanly beneath the city title with zero overlap.
 3. **Top Bar (`.hud-top`)**: Flex row (`justify-content: space-between`) with `.brand-card` on the left, `SkylinePortal` dock inserted before `.top-actions` in the middle, and compact action pills (`Lighting`, `Labels`, `Hide UI`) on the right.
 4. **Inbound Arrival (`portal.arrivalParams`)**:
    - When `portal.arrivalParams` is truthy (`?from=shanghai` or `?from=tokyo`):

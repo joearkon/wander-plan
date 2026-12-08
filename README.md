@@ -27,7 +27,7 @@
 
 同一座城市有两段演出。**日出 · 都市展开**里，高楼迎着晨光从商店招牌后缓缓升起。**使徒入侵 · 初号机登场**先推近夜色中的塔楼，再切进地铁车厢，看一排排亮窗沉到近处的屋顶后方，随后转入初号机的升降井。
 
-[进入第三新东京市](https://shanghai.kunkun1023.xyz/tokyo3) · [动画画面与设定参考](docs/tokyo3_anime_shotboard.md) · [十个经典机位与构图](docs/tokyo3_classic_shots.md)
+[进入第三新东京市](https://shanghai.kunkun1023.xyz/tokyo3) · [动画画面与设定参考](docs/tokyo3_anime_shotboard.md) · [八个经典机位与构图](docs/tokyo3_classic_shots.md)
 
 ![从行进的地铁车窗望去，中央楼群的灯光逐渐沉到近处屋顶后方](docs/media/tokyo3_metro_retraction.gif)
 

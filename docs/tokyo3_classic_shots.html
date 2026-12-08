@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>漫游计划 · 第三新东京市 10 大经典机位重构分镜表</title>
+<title>漫游计划 · 第三新东京市 8 大经典机位重构分镜表</title>
 <style>
   :root {
     --bg: #080b12;
@@ -161,13 +161,13 @@
   <header>
     <div>
       <div class="eyebrow">WANDER PLAN · TOKYO-III // DIRECTOR'S SHOTBOARD</div>
-      <h1>第三新东京市 · 10 大经典机位重构方案</h1>
+      <h1>第三新东京市 · 8 大经典机位重构方案</h1>
       <p class="lead">
-        摒弃杂乱的 30 个测试机位，围绕《新世纪福音战士》（TV 版 + 新剧场版《序/破》）最具辨识度的镜头语言重构为 10 个电影级精选机位。勾选你想要的机位，点击底部按钮即可一键生成发给 Codex 的精确机位规范。
+        摒弃杂乱的 30 个测试机位，围绕《新世纪福音战士》（TV 版 + 新剧场版《序/破》）最具辨识度的镜头语言重构为 8 个电影级精选机位。勾选你想要的机位，点击底部按钮即可一键生成发给 Codex 的精确机位规范。
       </p>
     </div>
     <div class="filters" id="filters">
-      <button class="filter-btn active" data-act="all">全部 10 个经典机位</button>
+      <button class="filter-btn active" data-act="all">全部 8 个经典机位</button>
       <button class="filter-btn" data-act="act1">第一幕 · 光影与初见</button>
       <button class="filter-btn" data-act="act2">第二幕 · 要塞与机械</button>
       <button class="filter-btn" data-act="act3">第三幕 · 角色圣地</button>
@@ -178,7 +178,7 @@
 </div>
 
 <div class="dock-bar">
-  <div class="dock-count">已勾选 <b id="sel-count">10</b> / 10 个经典机位</div>
+  <div class="dock-count">已勾选 <b id="sel-count">8</b> / 8 个经典机位</div>
   <button class="copy-btn" id="btn-copy">📋 一键复制已选机位指令给 Codex</button>
 </div>
 <div class="toast" id="toast">已复制到剪贴板，直接粘贴发给 Codex 即可！</div>
@@ -285,38 +285,10 @@ const SHOTS = [
     layers: '<span>前景</span> 街道灯柱与警戒路障 ｜ <span>中景</span> 发光绿纹初号机与供电塔架 ｜ <span>后景</span> 深夜高楼剪影与冷蓝夜空',
   },
   {
-    id: '08_school_launch',
-    act: 'act3',
-    actLabel: 'ACT 03 · 圣地巡礼',
-    title: '08 · 第一中学与校旁出击口',
-    ref: '主角校园日常 × 隐蔽出击轨',
-    img: 'media/tokyo3_reference/08_school_launch.jpg',
-    mm: '32 mm 广角',
-    tod: '日间 (day)',
-    motion: '天台俯视 / 校门平视',
-    preset: 'school',
-    desc: '最经典的 EVA 反差感：蝉鸣烈日下的宁静校园天台，一墙之隔就是直通地下的冷峻 EVA 倾斜出击轨。',
-    layers: '<span>前景</span> 第一中学校舍、围网与操场 ｜ <span>中景</span> 校旁山坡双轨出击口 ｜ <span>后景</span> 郁郁葱葱的箱根夏日林带',
-  },
-  {
-    id: '09_oldtown_blue',
-    act: 'act3',
-    actLabel: 'ACT 03 · 静止空镜',
-    title: '09 · 湖东南旧街与蓝调暮色',
-    ref: '箱根老街 · 庵野式“间”镜头',
-    img: 'media/tokyo3_reference/09_oldtown_blue.jpg',
-    mm: '50 mm 标准',
-    tod: '蓝调 (blue)',
-    motion: '极轻微呼吸感静止镜',
-    preset: 'oldtown',
-    desc: '战火之外的温柔留白：蓝调时分老街暖灯初上，适合配着萨克斯 BGM 慢慢欣赏与保存明信片。',
-    layers: '<span>前景</span> 湖岸老街民宅与暖色窗灯 ｜ <span>中景</span> 蜿蜒山道与路灯车流 ｜ <span>后景</span> 沉入深蓝暮色的群山剪影',
-  },
-  {
     id: '10_misato_rei',
     act: 'act3',
     actLabel: 'ACT 03 · 角色故居',
-    title: '10 · 美里公寓与绫波 402 室',
+    title: '08 · 美里公寓与绫波 402 室',
     ref: '高地公寓望城 / 402 室冷清外廊',
     img: 'media/tokyo3_reference/10_misato_rei.jpg',
     mm: '35–50 mm',
