@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {dawnSample} from '../web/dawn_demo.mjs';
+test('night parks city underground; daylight finishes its deployment',()=>{assert.equal(dawnSample(0).stored,1);assert.equal(dawnSample(32).stored,0);assert.equal(dawnSample(32).to,'day');assert.equal(dawnSample(32).complete,true);});
+test('sunrise choreography can be scrubbed and reverses without hidden state',()=>{let old=1;for(let t=0;t<=32;t+=.01){const s=dawnSample(t);assert.ok(s.stored<=old);old=s.stored;}assert.deepEqual(dawnSample(12),dawnSample(12));assert.equal(dawnSample(6).daylight,false);assert.equal(dawnSample(15).daylight,true);});

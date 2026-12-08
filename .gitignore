@@ -36,3 +36,23 @@ qa_otaru/
 
 # Licensed site recording, distributed separately from the source
 web_viewer/audio/city_hunter.mp3
+
+# Tokyo-III reproducible build caches, heavy archives, and local visual QA
+hakone_tokyo3/qa/
+hakone_tokyo3/archive/
+hakone_tokyo3/references/
+hakone_tokyo3/models/*
+!hakone_tokyo3/models/*.blend
+hakone_tokyo3/models/*-review.blend
+hakone_tokyo3/data/*
+hakone_tokyo3/__pycache__/
+
+# Scene inputs used by the mesh builder and regression suite.
+!hakone_tokyo3/data/*.json
+!hakone_tokyo3/data/*.xml
+# Only browser-ready avatar meshes belong in the shared site.
+!/web_viewer/avatars/
+/web_viewer/avatars/*
+!/web_viewer/avatars/*.glb
+# Previous standalone Tokyo-III viewer snapshot.
+hakone_tokyo3/web/edition051/

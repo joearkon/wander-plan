@@ -4,7 +4,7 @@
 
 [![漫游计划 · 自转的地球与环绕的金色星光](docs/media/wander_globe.gif)](https://shanghai.kunkun1023.xyz/)
 
-在浏览器里，登上上海中心 118 层，穿过东京增上寺的樱花，或坐船看小樽运河的雪夜。选一座城市、调好光线和焦距，保存自己的明信片。
+在浏览器里，登上上海中心 118 层，穿过东京增上寺的樱花，坐船看小樽运河的雪夜，或在箱根芦之湖畔见证第三新东京市的日出都市展开与初号机登场。选一座城市、调好光线和焦距，保存自己的明信片。
 
 ## 初衷与愿景
 
@@ -18,7 +18,7 @@
 虽然不一定有很多人会用到它，但我会尽力持续更新这个计划——**现阶段会优先围绕上海与更多日本城市持续打磨和扩充**，再一步步走向世界其他角落与动漫、小说里的想象场景。希望偶然点进来的你会喜欢；**如果你恰好也曾去过那里，希望某个街角、一盏路灯或一阵风雪，能让你会心一笑。**
 
 <p align="center">
-  <img src="./docs/media/wander_plan_intro.gif" alt="漫游计划 · 开场悬停三城实时预览动图" width="100%" />
+  <img src="./docs/media/wander_plan_intro.gif" alt="漫游计划 · 开场悬停四城实时预览动图" width="100%" />
 </p>
 
 ## 📸 实景画廊 / Visual Showcase
@@ -54,15 +54,47 @@
       <sub><b>✈️ 3D 地球大圆航线飞行</b> — 实时球面航迹 × 跨海巡航遥测 × 昼夜氛围自动同步</sub>
     </td>
   </tr>
+  <tr><th width="50%">日出 · 都市展开</th><th width="50%">使徒入侵 · 初号机登场</th></tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./docs/media/tokyo3_show_dawn.jpg" alt="老商店街屋顶与电线之间，中央塔楼迎着晨光升起" width="100%" /><br />
+      <sub>老商店街屋顶与电线之间，中央塔楼迎着晨光升起</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./docs/media/tokyo3_show_invasion.jpg" alt="月下的楼顶亮着警示灯，镜头贴近时街区开始收纳" width="100%" /><br />
+      <sub>月下的楼顶亮着警示灯，镜头贴近时街区开始收纳</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./docs/media/tokyo3_show_metro.jpg" alt="从清晨的车厢望出去，塔楼已越过近处的屋顶" width="100%" /><br />
+      <sub>从清晨的车厢望出去，塔楼已越过近处的屋顶</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./docs/media/tokyo3_show_unit01.jpg" alt="升降台锁止，初号机在井口上方亮眼" width="100%" /><br />
+      <sub>升降台锁止，初号机在井口上方亮眼</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./docs/media/tokyo3_show_airbus.jpg" alt="客机从街口低掠，两道白色翼迹划过天空" width="100%" /><br />
+      <sub>客机从街口低掠，两道白色翼迹划过天空</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./docs/media/tokyo3_show_angel.jpg" alt="镜头切到低处，使徒的肩部轮廓压住夜空" width="100%" /><br />
+      <sub>镜头切到低处，使徒的肩部轮廓压住夜空</sub>
+    </td>
+  </tr>
 </table>
 
 ## 在线体验
 
-| 城市 | 推荐机位 |
+| 城市 | 推荐机位与玩法 |
 | --- | --- |
 | [上海](https://shanghai.kunkun1023.xyz/) | 陆家嘴三件套、546 米多人观光厅 |
-| [东京](https://shanghai.kunkun1023.xyz/tokyo) | 东京塔、增上寺、四月樱花、远眺富士山 |
 | [北海道小樽](https://shanghai.kunkun1023.xyz/otaru) | 浅草桥、船见坂、天狗山缆车、JR 小樽站 |
+| [东京](https://shanghai.kunkun1023.xyz/tokyo) | 东京塔、增上寺、四月樱花、远眺富士山 |
+| [箱根 · 第三新东京市](https://shanghai.kunkun1023.xyz/tokyo3) | 集光大楼、半水上都市、63 栋都市升降、日出展开与初号机登场演出（第一阶段） |
 
 ## 漫游与拍摄
 
@@ -75,6 +107,14 @@
 - 将鼠标移到开场页的城市卡片上，可全屏预览实景和当地时间。按国家或地区筛选，点击卡片出发。顶部登机牌也能直达热门机位。选项由 `CITIES` 注册表生成。
 - 换城时，飞机沿夜景地球上的大圆航线飞行。途中显示航程、高度、坐标和时区，抵达后保留时段和语言。可随时切换中文或英文。
 - 网站默认顺序播放 Jellyrose 与 Ethereasonic 的《CATHY》和小比類巻かほる的《City Hunter 〜愛よ消えないで〜》。点击 **切歌** 可来回切换。**顺序** 播完两首即停，也可选择列表循环、单曲循环或单次播放。在 **© 版权** 中可以用本机歌曲替换第二首，并选择是否保存在浏览器中。`web_viewer/audio/city_hunter.mp3` 单独部署，不随源码分发。
+
+### 箱根 · 第三新东京市（地上 · 第一阶段）
+
+- 基于箱根真实 GSI 地形与芦之湖岸线构建，作为漫游计划首个**动漫场景还原**站点（当前已完成第一阶段主体与演出）：包含 6 座高反射弧形集光大楼、08 半水上都市与防卫巡洋舰、9 组地块共 63 栋可升降武装大楼、公园展望台、第一中学及箱根八机位战术雷达。
+- **两段一键电影演出**：
+  - **日出 · 都市展开演示**：12 镜头清晨多机位自动运镜，串联集光镜阵、电车车窗视角、63 栋大楼分组升起与商业街唤醒；
+  - **使徒入侵 · 初号机登场**：深夜警报、楼体分组下沉与装甲闭合、外围防卫炮台/吊架展开，以及初号机地下弹射出击。
+- **EVA 战术玻璃 & MAGI 双 Tab 控制台**：完整保留 6 档演出时段（日间 / 清晨 / 夕照 / 蓝调 / 深夜 / 夜晚）与摄影镜头控制；右侧切换「都市升降」与「演习战术台」（支持日常琥珀橙 ↔ 警戒猩红双态视觉，检阅加特林机炮、台地三联装炮塔、公园轨道炮、舰炮式炮塔、装备舱与来袭方向）。
 
 ### 北海道小樽
 
@@ -97,8 +137,9 @@
 
 ## 后续计划
 
-> 现阶段将优先持续更新 **上海** 与 **日本各地城市**，再逐步拓展至全球其他地区与动漫/小说场景。
+> 现阶段将优先持续更新 **上海** 与 **日本各地城市**，并持续推进第三新东京市周边景观精修，再逐步拓展至全球其他地区与更多动漫/小说场景。
 
+- [ ] **第三新东京市 · 第二阶段**：持续优化**美里公寓、绫波旧公寓**等周边角色街区景观、植被与近景细节
 - [ ] **日本 · 函馆**：函馆山百万美元夜景、八幡坂与金森红砖仓库（蓝图已内置）
 - [ ] **上海与日本更多街区 / 季节更新**：持续细化地标细节、机位与四季光影
 - [ ] 香港维多利亚港和太平山顶
@@ -128,7 +169,7 @@ cd wander-plan
 node server.js
 ```
 
-用支持 WebGL 2 的浏览器打开 [Shanghai](http://localhost:8765/) · [Tokyo](http://localhost:8765/tokyo) · [Otaru](http://localhost:8765/otaru)
+用支持 WebGL 2 的浏览器打开 [Shanghai](http://localhost:8765/) · [Otaru](http://localhost:8765/otaru) · [Tokyo](http://localhost:8765/tokyo) · [Tokyo-III](http://localhost:8765/tokyo3)
 
 服务端只用 Node.js 内置模块。共享本地服务前请设置环境变量 `DIRECTOR_KEY`。上海观光厅的部分角色 GLB 单独存放在 `web_viewer/avatars/`，未随 Git 仓库分发。
 
@@ -157,9 +198,10 @@ node server.js
 │   └── audio/                      # 萨克斯配乐（bgm_cathy_sax.mp3）与环境音效
 ├── tokyo_tower/                    # 东京塔与写实樱花树 Blender 5.3 构建脚本
 ├── hokkaido_otaru/                 # 北海道小樽 DEM/OSM 抓取与 Blender 5.3 构建脚本
+├── hakone_tokyo3/                  # 箱根 · 第三新东京市（地上）Blender 构建脚本与 web/ 运行时
 ├── .agents/skills/skyline-city-builder/ # 漫游计划新城市标准化构建 Agent Skill 与蓝图库
 ├── cf_worker/                      # Cloudflare Worker + Durable Object 联机服务端
-├── server.js                       # 本地三城开发服务器（/、/tokyo、/otaru）+ WebSocket 联机
+├── server.js                       # 本地四城开发服务器（/、/otaru、/tokyo、/tokyo3）+ WebSocket 联机
 └── *.py                            # 上海 Blender 5.3 程序化建模、OSM 抓取与 Draco 导出脚本
 ```
 
@@ -191,6 +233,6 @@ npx wrangler deploy
 - **第三方数据与素材**：地图、地形与第三方模型各自遵循其原始许可（如 OpenStreetMap ODbL 1.0、日本国土地理院 GSI、Microsoft Rocketbox 等），详细清单见 [素材与技术致谢](web_viewer/credits.html)。地球动画海岸线来自 [Natural Earth](https://www.naturalearthdata.com/) 的 [World Atlas](https://github.com/topojson/world-atlas) 数据。
 - **配乐与致敬场景说明**：以下背景音乐**不适用 MIT 开源许可**，不得二次提取、分发或用于商业用途；后续如包含动漫、影视或小说致敬场景，均为非官方、非商业性质的爱好者作品，相关作品版权归原作者及版权方所有。
 
-**CATHY · City Hunter 〜愛よ消えないで〜**
+**CATHY · City Hunter 〜愛よ消えないで〜 · VOYAGER ～日付のない墓標 · Bataille Décisive (EM20) · 2EM09_YAMASHITA**
 
 本曲目由站长个人正版购买，仅作为漫游计划的场景配乐。音乐完整著作权归原作者及版权方所有。如版权方有任何异议，请通过 [GitHub](https://github.com/joearkon/wander-plan/issues) 联系立即下架处理。

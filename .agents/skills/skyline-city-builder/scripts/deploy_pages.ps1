@@ -6,6 +6,7 @@
   powershell -ExecutionPolicy Bypass -File .agents/skills/skyline-city-builder/scripts/deploy_pages.ps1 -Slug otaru
 #>
 param(
+  [switch]$PrepareOnly,
   [string]$Slug = "",
   [string]$ProjectName = "shanghai-lujiazui-3d",
   [string]$Domain = "https://shanghai.kunkun1023.xyz"
@@ -13,17 +14,34 @@ param(
 
 $ErrorActionPreference = "Stop"
 $RepoRoot = Resolve-Path (Join-Path $PSScriptRoot "..\..\..\..")
-$WebRoot  = Join-Path $RepoRoot "web_viewer"
-$StageDir = Join-Path $env:TEMP "skyline_cf_dist"
+# Every invocation gets its own output directory, including concurrent previews.
+$StageDir = Join-Path ([IO.Path]::GetTempPath()) ("skyline_cf_" + [guid]::NewGuid().ToString("N"))
+[IO.Directory]::CreateDirectory($StageDir) | Out-Null
+function Copy-RuntimeFile($source, $relative) {
+  $target = Join-Path $StageDir $relative
+  if (Test-Path -LiteralPath $target) { return }
+  [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($target)) | Out-Null
+  Copy-Item -LiteralPath $source -Destination $target
+}
 
-if (Test-Path $StageDir) { Remove-Item $StageDir -Recurse -Force }
-Copy-Item $WebRoot $StageDir -Recurse -Force
+# Use the same root precedence as server.js. Ignore source archives and dev utilities.
+foreach ($prefix in @("web_viewer","hakone_tokyo3/web")) {
+  $files = git -C $RepoRoot -c core.quotepath=false ls-files --cached --others --exclude-standard -- $prefix
+  if ($LASTEXITCODE -ne 0) { throw "Cannot enumerate $prefix" }
+  foreach ($file in $files) {
+    $relative = $file.Substring($prefix.Length + 1)
+    if ($relative -match '(^|/)[.]|^edition051/|^(serve_viewer[.]py|start_viewer[.]bat|lujiazui_1to1[.]glb)$') { continue }
+    if ($prefix -eq 'hakone_tokyo3/web' -and $relative -eq 'models/tokyo3.glb') { continue }
+    Copy-RuntimeFile (Join-Path $RepoRoot $file) $relative
+  }
+}
 
-# Exclude oversized local raw meshes & dev helper scripts
-Remove-Item (Join-Path $StageDir "lujiazui_1to1.glb") -ErrorAction SilentlyContinue
-Remove-Item (Join-Path $StageDir "serve_viewer.py") -ErrorAction SilentlyContinue
-Remove-Item (Join-Path $StageDir "start_viewer.bat") -ErrorAction SilentlyContinue
-
+# These site recordings are supplied locally, independently of the Git checkout.
+foreach ($asset in @("web_viewer/audio/city_hunter.mp3","hakone_tokyo3/web/score-local/invasion.mp3","hakone_tokyo3/web/score-local/sunrise.mp3")) {
+  $source = Join-Path $RepoRoot $asset
+  if (!(Test-Path -LiteralPath $source)) { throw "Supply local recording before packaging: $asset" }
+  Copy-RuntimeFile $source ($asset -replace '^(web_viewer|hakone_tokyo3/web)/','')
+}
 $oversize = Get-ChildItem $StageDir -Recurse -File | Where-Object { $_.Length -gt 24MB }
 if ($oversize.Count -gt 0) {
   Write-Error ("Aborting deploy: found files > 24MB: " + (($oversize | Select-Object -ExpandProperty Name) -join ", "))
@@ -31,11 +49,13 @@ if ($oversize.Count -gt 0) {
 }
 
 $totalMB = [math]::Round(((Get-ChildItem $StageDir -Recurse -File | Measure-Object Length -Sum).Sum / 1MB), 2)
-Write-Host "Staged clean bundle ($totalMB MB, 0 oversized files). Deploying to Cloudflare Pages..."
+Write-Host "Prepared $StageDir ($totalMB MB, 0 oversized files)."
+if ($PrepareOnly) { return }
 
 Push-Location $RepoRoot
 try {
   npx wrangler pages deploy "$StageDir" --project-name="$ProjectName" --branch=main --commit-dirty=true
+  if ($LASTEXITCODE -ne 0) { throw "Pages deployment failed ($LASTEXITCODE)" }
 } finally {
   Pop-Location
 }

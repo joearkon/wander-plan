@@ -76,6 +76,40 @@
       en: { name: 'Tokyo · Minato Tower', hero: 'Tokyo · Tower', short: 'Tokyo', sub: '333m Tokyo Tower × Zojo-ji Sakura × Mt. Fuji', tag: 'LIVE' },
     },
     {
+      "id": "tokyo3",
+      "country": "JP",
+      "flag": "🇯🇵",
+      "countryZh": "日本",
+      "countryEn": "Japan",
+      "iata": "HKN",
+      "code": "T3",
+      "route": "/tokyo3",
+      "lat": 35.2665,
+      "lon": 139.01,
+      "tzOffset": 9,
+      "tzLabel": "UTC+9",
+      "available": true,
+      "accent": "#edb06b",
+      "ctaGrad": "linear-gradient(135deg,#9e633d,#edb06b)",
+      "ctaText": "#111820",
+      "preview": "/tex/preview_tokyo3.jpg",
+      "eyebrow": "H A K O N E · T O K Y O - I I I",
+      "zh": {
+        "name": "箱根 · 第三新东京市",
+        "hero": "第三新东京市",
+        "short": "第三新东京市",
+        "sub": "箱根山湖 × 升降都市",
+        "tag": "已通航"
+      },
+      "en": {
+        "name": "Hakone · Tokyo-III",
+        "hero": "Tokyo-III",
+        "short": "Tokyo-III",
+        "sub": "Lake Ashi × Retractable city",
+        "tag": "LIVE"
+      }
+    },
+    {
       id: 'hongkong',
       country: 'CN',
       flag: '🇭🇰',
@@ -113,7 +147,7 @@
     },
   ];
 
-  // Simplified accurate real-world landmass polygons [lon, lat] for 3D Earth Globe
+  // Geographic landmass polygons [lon, lat] for 3D Earth Globe
   const LAND_POLYS = [
     // East & Southeast Asia mainland coast (detailed China, Korea, SE Asia, Siberia)
     [[68,55],[85,68],[115,72],[142,70],[168,66],[162,56],[142,54],[136,44],[131,42],[129,35],[126.5,35],[126,38],[124,40],[121.5,39],[120,40],[118,39],[122.5,37],[120,35.5],[121.8,31.3],[121.5,29],[119.5,25.5],[114.2,22.2],[109.5,20.5],[106.5,20.8],[109,13],[104.5,10],[101,13.5],[100,7],[103.8,1.3],[98,8],[96,17],[90,22],[82,16],[77,8],[72,21],[66,25],[58,26],[48,30],[36,36],[28,41],[40,47],[55,52],[68,55]],
@@ -1323,7 +1357,7 @@
         cta: isTokyo ? '✈ 模拟飞往上海陆家嘴 · 同步昼夜' : '✈ 模拟飞往东京港区 · 同步昼夜',
         quickLbl: '快捷直达热门机位',
         worldTitle: '🌍 漫游计划 · 全球 3D 实景',
-        worldCount: '3 城已通航',
+        worldCount: `${CITIES.filter(city => city.available).length} 城已通航`,
         worldFoot: '点击目的地 · 体验 3D 地球大圆航线飞行直达',
         curTag: '当前所在',
         flyTag: '✈ 模拟飞行',
@@ -1352,7 +1386,7 @@
         cta: isTokyo ? '✈ Fly to Shanghai Lujiazui · 3D Globe' : '✈ Fly to Tokyo Minato · 3D Globe',
         quickLbl: 'DIRECT EXPRESS PRESETS',
         worldTitle: '🌍 WANDER PLAN · 3D DESTINATIONS',
-        worldCount: '3 CITIES LIVE',
+        worldCount: `${CITIES.filter(city => city.available).length} CITIES LIVE`,
         worldFoot: 'Click a destination for 3D Earth Great-Circle flight',
         curTag: 'HERE',
         flyTag: '✈ FLY NOW',
@@ -1395,7 +1429,7 @@
             <span class="sp-code">${defaultDest.code}</span>
             <span class="sp-clock" id="sp-clk-dest">--:--</span>
             <span class="sp-pulse" id="sp-dest-pulse"></span>
-            <span class="sp-cap-count" id="sp-cap-count">3 ▾</span>
+            <span class="sp-cap-count" id="sp-cap-count"></span>
           </span>
         </button>
         <div class="sp-pass" id="sp-boarding-pass">
@@ -1612,12 +1646,12 @@
       const lKey = en ? 'en' : 'zh';
       const { enEl, titleEl, subEl } = getIntroCopyEls();
 
-      if (!ct || ct.id === origCity.id) {
+      if (!ct || (ct.id===origCity.id && ct.id==="tokyo3")) {
         introBgWrap.classList.remove('active');
         introBgWrap.querySelectorAll('.sp-intro-bg-img').forEach((im) => im.classList.remove('show'));
         if (introOrigCopy) {
           if (enEl) enEl.textContent = introOrigCopy.en;
-          if (titleEl) titleEl.textContent = introOrigCopy.title;
+          if (titleEl) titleEl.innerHTML = introOrigCopy.title;
           if (subEl) subEl.innerHTML = introOrigCopy.sub;
           introOrigCopy = null;
         }
@@ -1633,7 +1667,7 @@
       if (!introOrigCopy) {
         introOrigCopy = {
           en: enEl ? enEl.textContent : '',
-          title: titleEl ? titleEl.textContent : '',
+          title: titleEl ? titleEl.innerHTML : '',
           sub: subEl ? subEl.innerHTML : '',
         };
       }
@@ -1733,6 +1767,7 @@
           card.addEventListener('focus', () => setIntroHoverPreview(ct));
           card.addEventListener('click', () => {
             if (isCurrent) {
+              if (opts.onEnterCity) { opts.onEnterCity(); return; }
               const enterBtn = document.getElementById('btn-start-3d') || document.getElementById('btn-intro-3d') || document.getElementById('btn-start');
               if (enterBtn) enterBtn.click();
             } else {
@@ -1872,7 +1907,14 @@
 
     // One shared player. Personal audio stays on the listener’s device.
     const TRACK_SRC = './audio/bgm_cathy_sax.mp3?v=1';
-    const musicAudio = new Audio(TRACK_SRC);
+    const cityTracks=opts.city==='tokyo3' ? [
+      {src:'/score-local/voyager.mp3',title:'VOYAGER ～日付のない墓標',artist:'鷺巣詩郎'},
+      {src:'/score-local/invasion.mp3',title:'Bataille Décisive (EM20)',artist:'鷺巣詩郎'},
+      {src:'/score-local/sunrise.mp3',title:'2EM09_YAMASHITA',artist:'鷺巣詩郎'},
+      {src:TRACK_SRC,title:'CATHY',artist:'Jellyrose · Ethereasonic'}
+    ] : null;
+    let cityTrack=0;
+    const musicAudio = new Audio(cityTracks?.[0].src || TRACK_SRC);
     musicAudio.preload = 'metadata';
 
     let musicVol = 0.42;
@@ -1951,6 +1993,7 @@
       const saved = localStorage.getItem('wander_music_mode_v2');
       if (['order','list','repeat','once'].includes(saved)) mode = saved;
     } catch (_) {}
+    if(cityTracks)mode='repeat';
     musicAudio.loop = mode === 'repeat';
     const switcher = document.createElement('button');
     switcher.className='sp-m-mini'; switcher.id='sp-m-next';
@@ -2006,12 +2049,17 @@
     function selectTrack(next, play=true) {
       musicStop();
       second=next;
-      musicAudio.src=next ? secondary : TRACK_SRC;
+      musicAudio.src=next ? secondary : (cityTracks?.[cityTrack].src || TRACK_SRC);
       musicEl.querySelector('#sp-m-dur').textContent='–:–';
       renderMusicText();
       if(play) musicPlay(true);
     }
-    switcher.onclick=()=>secondary ? selectTrack(!second) : picker.click();
+    switcher.onclick=()=>{
+      if(!cityTracks)return secondary ? selectTrack(!second) : picker.click();
+      const useSecondary=!second && cityTrack===cityTracks.length-1 && !!secondary;
+      cityTrack=second ? 0 : (cityTrack+1)%cityTracks.length;
+      selectTrack(useSecondary);
+    };
     function setPersonalFile(file){
       personalFile=file;
       secondary=URL.createObjectURL(file);
@@ -2023,9 +2071,9 @@
       if(!file)return;
       const replaceCurrent=second;
       setPersonalFile(file);
-      mode='order';
+      mode=cityTracks?'repeat':'order';
       try {localStorage.setItem('wander_music_mode_v2', mode)} catch (_) {}
-      musicAudio.loop=false;
+      musicAudio.loop=mode==='repeat';
       renderMusicText();
       if(replaceCurrent||musicAudio.ended)selectTrack(true);
       else if(!musicPlaying) musicPlay(true);
@@ -2082,6 +2130,16 @@
       remember.style.display=personalFile?'inline-block':'none';
       remember.textContent=remembered ? (en?'Remove saved song':'移除已保存的第二首') :
         (en?'Save song in this browser':'在此浏览器保存第二首');
+      if(cityTracks){
+        if(!second){
+          const track=cityTracks[cityTrack];
+          titleEl.textContent=track.title;
+          musicEl.querySelector('.sp-m-artist').textContent=track.artist;
+          musicEl.querySelector('#sp-mc-meta').textContent=track.title+' · '+track.artist;
+        }
+        switcher.title=(!second && cityTrack===cityTracks.length-1 && secondary) ? secondTitle : cityTracks[second?0:(cityTrack+1)%cityTracks.length].title;
+        switcher.setAttribute('aria-label',switcher.title);
+      }
       titleEl.title=second?secondTitle:titleEl.textContent;
     }
 
@@ -2163,7 +2221,7 @@
       }
     });
     musicAudio.addEventListener('ended', () => {
-      if (secondary && (mode==='list' || (mode==='order'&&!second))) {
+      if (!cityTracks && secondary && (mode==='list' || (mode==='order'&&!second))) {
         selectTrack(!second);
       } else if(mode==='order'&&second) {
         selectTrack(false,false);
@@ -2175,7 +2233,7 @@
     musicEl.querySelector('#sp-m-play').addEventListener('click', () => musicToggle());
     musicEl.querySelector('#sp-m-stop').addEventListener('click', () => musicStop());
     musicEl.querySelector('#sp-m-loop').addEventListener('click', () => {
-      const modes=secondary?['order','list','repeat','once']:['order','repeat','once'];
+      const modes=cityTracks?['repeat','once']:secondary?['order','list','repeat','once']:['order','repeat','once'];
       mode=modes[(modes.indexOf(mode)+1)%modes.length];
       musicAudio.loop=mode==='repeat';
       try {localStorage.setItem('wander_music_mode_v2',mode)} catch (_) {}
@@ -2231,6 +2289,7 @@
     // Save playback timestamp before cross-city flight so music resumes seamlessly!
     function savePlayback() {
       try {
+        if(cityTracks){sessionStorage.removeItem('skyline_bgm_resume');return;}
         sessionStorage.setItem('skyline_bgm_resume', JSON.stringify({
           playing: musicPlaying || musicResumePending,
           second: second ? secondTitle : '', time: musicAudio.currentTime || 0,
@@ -2306,7 +2365,7 @@
       const file=await songStore('get').catch(()=>null);
       if(file&&!personalFile&&!second){setPersonalFile(file); remembered=true;}
       renderMusicText();
-      if(!arrivalParams || initialAttempt !== musicPlayAttempt)return;
+      if(cityTracks || !arrivalParams || initialAttempt !== musicPlayAttempt)return;
       try {
         const st=JSON.parse(sessionStorage.getItem('skyline_bgm_resume'));
         sessionStorage.removeItem('skyline_bgm_resume');

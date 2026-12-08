@@ -4,7 +4,7 @@
 
 [![Wander Plan · A rotating globe and an orbiting gold star](docs/media/wander_globe.gif)](https://shanghai.kunkun1023.xyz/?lang=en)
 
-Visit the 118th floor of Shanghai Tower, walk beneath the cherry blossoms at Zōjō-ji in Tokyo, or cruise Otaru Canal on a snowy night. Choose a city, adjust the light and lens, and save a postcard.
+Visit the 118th floor of Shanghai Tower, walk beneath the cherry blossoms at Zōjō-ji in Tokyo, cruise Otaru Canal on a snowy night, or witness Tokyo-III's sunrise deployment and Unit-01 launch beside Lake Ashi in Hakone. Choose a city, adjust the light and lens, and save a postcard.
 
 ## Why Wander Plan
 
@@ -54,6 +54,37 @@ Not many people may ever stumble across it, yet I'll do my best to keep updating
       <sub>Intercity flight · A great-circle route over the night globe</sub>
     </td>
   </tr>
+  <tr><th width="50%">Sunrise deployment</th><th width="50%">Angel invasion</th></tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./docs/media/tokyo3_show_dawn.jpg" alt="Central towers rise beyond the shop signs and power lines at dawn" width="100%" /><br />
+      <sub>Central towers rise beyond the shop signs and power lines at dawn</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./docs/media/tokyo3_show_invasion.jpg" alt="Rooftop beacons mark the start of retraction under the moon" width="100%" /><br />
+      <sub>Rooftop beacons mark the start of retraction under the moon</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./docs/media/tokyo3_show_metro.jpg" alt="From the morning train, the towers clear the rooftops" width="100%" /><br />
+      <sub>From the morning train, the towers clear the rooftops</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./docs/media/tokyo3_show_unit01.jpg" alt="Unit-01’s eyes light up as the elevator locks into place" width="100%" /><br />
+      <sub>Unit-01’s eyes light up as the elevator locks into place</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./docs/media/tokyo3_show_airbus.jpg" alt="An airliner passes over the street, trailing two thin wingtip vortices" width="100%" /><br />
+      <sub>An airliner passes over the street, trailing two thin wingtip vortices</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./docs/media/tokyo3_show_angel.jpg" alt="A low-angle cut frames the Angel’s shoulders against the night sky" width="100%" /><br />
+      <sub>A low-angle cut frames the Angel’s shoulders against the night sky</sub>
+    </td>
+  </tr>
 </table>
 
 ## Explore online
@@ -61,8 +92,9 @@ Not many people may ever stumble across it, yet I'll do my best to keep updating
 | City | Where to start |
 | --- | --- |
 | [Shanghai](https://shanghai.kunkun1023.xyz/?lang=en) | The Lujiazui towers and the multiplayer deck at 546 m |
-| [Tokyo](https://shanghai.kunkun1023.xyz/tokyo?lang=en) | Tokyo Tower, Zōjō-ji, April blossoms and views of Mt. Fuji |
 | [Otaru, Hokkaido](https://shanghai.kunkun1023.xyz/otaru?lang=en) | Asakusabashi, Funamizaka, Mt. Tengu Ropeway and JR Otaru Station |
+| [Tokyo](https://shanghai.kunkun1023.xyz/tokyo?lang=en) | Tokyo Tower, Zōjō-ji, April blossoms and views of Mt. Fuji |
+| [Tokyo-III, Hakone](https://shanghai.kunkun1023.xyz/tokyo3?lang=en) | Solar collector towers, Lake Ashi water city, 63 retractable towers, sunrise deployment & Unit-01 sequence (Phase 1) |
 
 ## Exploring and taking photos
 
@@ -75,6 +107,14 @@ Tap the city in the top left to change cities. Toggle landmarks or switch langua
 - Hover over a city card for a full-screen preview and the local time. Filter by country or region, then click to depart. The boarding pass at the top also links to popular viewpoints. The choices come from the `CITIES` registry.
 - When you change cities, the aircraft follows a great-circle route over a night globe. The display shows distance, altitude, coordinates and time zones. The time-of-day setting and language carry over on arrival. Switch between Chinese and English at any time.
 - The live player plays Jellyrose and Ethereasonic’s *CATHY* followed by Kahoru Kohiruimaki’s *City Hunter 〜愛よ消えないで〜*. **Next** switches tracks. **Order** stops after both songs. Playlist loop, repeat and one-time playback are also available. Under **© Info**, you can substitute a local file and optionally save it in the browser. `web_viewer/audio/city_hunter.mp3` is deployed separately from Git.
+
+### Tokyo-III, Hakone (Surface · Phase 1)
+
+- Built on real Hakone GSI terrain and Lake Ashi coastlines as Wander Plan's first **anime-recreation** destination (Phase 1 complete): features 6 reflective curved solar collector towers, the Area 08 half-submerged water city and lake cruisers, 9 lift blocks with 63 retractable fortress skyscrapers, the park overlook, First Municipal Junior High School, and an 8-point Hakone tactical minimap.
+- **Two one-click cinematic sequences**:
+  - **Sunrise · City deployment**: a 12-cut automated morning sequence cutting across solar mirrors, metro window views, staggered skyscraper ascent, and waking streets;
+  - **Angel invasion · Unit-01 entrance**: midnight alert, staggered building retraction and armor sealing, perimeter defense deployment, and Unit-01 launch.
+- **EVA tactical glass & MAGI dual-tab console**: preserves all 6 performance moods (Day / Dawn / Sunset / Blue hour / Midnight / Night) and lens controls, paired with a dual-tab right console (`City Lift` / `Tactical Console`) that shifts from amber glass to crimson alert while inspecting turrets, vertical pods, rail batteries, cruisers, and approach vectors.
 
 ### Otaru, Hokkaido
 
@@ -97,8 +137,9 @@ Tap the city in the top left to change cities. Toggle landmarks or switch langua
 
 ## Roadmap
 
-> Near-term updates will focus on **Shanghai** and **more cities in Japan**, before gradually expanding worldwide and into anime/literary worlds.
+> Near-term updates will focus on **Shanghai** and **more cities in Japan**, alongside Phase 2 neighborhood polish for Tokyo-III, before gradually expanding worldwide and into more anime/literary worlds.
 
+- [ ] **Tokyo-III · Phase 2**: refine surrounding character neighborhoods around **Misato's apartment and Rei's apartment** (landscaping, architecture, and close-up street details)
 - [ ] **Hakodate, Japan**: Mt. Hakodate night view, Hachimanzaka and the Kanemori Red Brick Warehouses (blueprint included)
 - [ ] **More districts & seasonal polish in Shanghai and Japan**: richer landmarks, viewpoints, and seasonal light
 - [ ] Victoria Harbour and Victoria Peak, Hong Kong
@@ -128,7 +169,7 @@ cd wander-plan
 node server.js
 ```
 
-Open in a WebGL 2 browser [Shanghai](http://localhost:8765/) · [Tokyo](http://localhost:8765/tokyo) · [Otaru](http://localhost:8765/otaru)
+Open in a WebGL 2 browser [Shanghai](http://localhost:8765/) · [Otaru](http://localhost:8765/otaru) · [Tokyo](http://localhost:8765/tokyo) · [Tokyo-III](http://localhost:8765/tokyo3)
 
 The server uses only built-in Node.js modules. Set the `DIRECTOR_KEY` environment variable before sharing a local server. Some Shanghai deck avatars are stored separately in `web_viewer/avatars/` and are excluded from Git.
 
@@ -191,6 +232,6 @@ npx wrangler deploy
 - **Third-party data and assets**: Map data, terrain data, and third-party 3D assets remain subject to their respective licenses (such as OpenStreetMap ODbL 1.0, GSI Japan, and Microsoft Rocketbox). See [asset and technology credits](web_viewer/credits.html) for details. The globe uses [Natural Earth](https://www.naturalearthdata.com/) coastlines from [World Atlas](https://github.com/topojson/world-atlas).
 - **Music and tribute scenes**: The background music listed below is **excluded from the MIT License** and may not be extracted, redistributed, or used commercially. Any future scenes inspired by anime, films, or novels are unofficial, non-commercial fan tributes; all copyrights remain with their respective creators and rights holders.
 
-**CATHY · City Hunter 〜愛よ消えないで〜**
+**CATHY · City Hunter 〜愛よ消えないで〜 · VOYAGER ～日付のない墓標 · Bataille Décisive (EM20) · 2EM09_YAMASHITA**
 
 The site owner purchased a legitimate copy of this track for personal use. It is used solely as background music in Wander Plan. All copyrights belong to the original creators and rights holders. If you are a rights holder and object to this use, please contact us via [GitHub](https://github.com/joearkon/wander-plan/issues) for immediate removal.

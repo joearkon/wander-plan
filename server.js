@@ -13,6 +13,8 @@ const DIRECTOR_KEY = process.env.DIRECTOR_KEY || 'CHANGE-ME-LOCAL';
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
+  '.mjs':  'application/javascript; charset=utf-8',
+  '.wasm': 'application/wasm',
   '.js':   'application/javascript; charset=utf-8',
   '.css':  'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
@@ -70,6 +72,7 @@ const server = http.createServer((req, res) => {
   let rel;
   if (urlPath === '/' || urlPath === '') rel = 'index.html';
   else if (urlPath === '/tokyo' || urlPath === '/tokyo/') rel = 'tokyotower.html';
+  else if (urlPath === '/tokyo3' || urlPath === '/tokyo3/') rel = 'tokyo3.html';
   else if (urlPath === '/otaru' || urlPath === '/otaru/') rel = 'otaru.html';
   else rel = urlPath.replace(/^\/+/, '');
   const localTrack=urlPath==='/otaru-personal.mp3';
@@ -84,6 +87,12 @@ const server = http.createServer((req, res) => {
   }
   if (!localTrack && !full.startsWith(ROOT)) { res.writeHead(403); res.end('Forbidden'); return; }
 
+  // Tokyo-III keeps its build output alongside its Blender project.
+  if (!localTrack && !fs.existsSync(full)) {
+    const cityWeb = path.join(__dirname, 'hakone_tokyo3', 'web');
+    const candidate = path.resolve(cityWeb, rel);
+    if (candidate.startsWith(cityWeb + path.sep)) full = candidate;
+  }
   fs.stat(full, (err, st) => {
     if (err || !st.isFile()) { res.writeHead(404); res.end('Not Found'); return; }
     const ext = path.extname(full).toLowerCase();
