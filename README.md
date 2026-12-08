@@ -29,7 +29,7 @@
 
 [进入第三新东京市](https://shanghai.kunkun1023.xyz/tokyo3) · [动画画面与设定参考](docs/tokyo3_anime_shotboard.md) · [八个经典机位与构图](docs/tokyo3_classic_shots.md)
 
-![从行进的地铁车窗望去，中央楼群的灯光逐渐沉到近处屋顶后方](docs/media/tokyo3_metro_retraction.gif)
+![第三新东京市同机位全景：楼群完全升起、下沉至中段、收纳完成后地表装甲闭合](docs/media/tokyo3_city_retraction.webp)
 
 <table>
   <tr><th width="50%">日出 · 都市展开</th><th width="50%">使徒入侵 · 初号机登场</th></tr>

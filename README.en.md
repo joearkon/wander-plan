@@ -29,7 +29,7 @@ In **Sunrise Deployment**, the towers rise above the shop signs. **Angel Invasio
 
 [Visit Tokyo-III](https://shanghai.kunkun1023.xyz/tokyo3?lang=en) · [Animation and design references (Chinese)](docs/tokyo3_anime_shotboard.md) · [Eight camera studies (Chinese)](docs/tokyo3_classic_shots.md)
 
-![From a moving train, the illuminated towers descend behind the nearby rooftops](docs/media/tokyo3_metro_retraction.gif)
+![Tokyo-III from one viewpoint: towers fully raised, midway down, and underground with the armor plates closed](docs/media/tokyo3_city_retraction.webp)
 
 <table>
   <tr><th width="50%">Sunrise deployment</th><th width="50%">Angel invasion</th></tr>
