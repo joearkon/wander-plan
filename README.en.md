@@ -21,6 +21,50 @@ Not many people may ever stumble across it, yet I'll do my best to keep updating
   <img src="./docs/media/wander_plan_intro.gif" alt="City selection and live previews" width="100%" />
 </p>
 
+## Map update · Hakone, Tokyo-III
+
+Tokyo-III from *Neon Genesis Evangelion* opens Wander Plan’s anime recreation series. The hillside lookout, power lines over the old shopping street, and a commuter’s view of the towers draw on animation frames, production artwork, and photographs of Hakone.
+
+In **Sunrise Deployment**, the towers rise above the shop signs. **Angel Invasion** opens on the same skyline at night, then cuts inside a train as the buildings descend past the window. The sequence continues underground with Unit-01’s launch.
+
+[Visit Tokyo-III](https://shanghai.kunkun1023.xyz/tokyo3?lang=en) · [Animation and design references (Chinese)](docs/tokyo3_anime_shotboard.md) · [Ten camera studies (Chinese)](docs/tokyo3_classic_shots.md)
+
+![From a moving train, the illuminated towers descend behind the nearby rooftops](docs/media/tokyo3_metro_retraction.gif)
+
+<table>
+  <tr><th width="50%">Sunrise deployment</th><th width="50%">Angel invasion</th></tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./docs/media/tokyo3_show_dawn.jpg" alt="Central towers rise beyond the shop signs and power lines at dawn" width="100%" /><br />
+      <sub>Central towers rise beyond the shop signs and power lines at dawn</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./docs/media/tokyo3_show_invasion.jpg" alt="The camera moves toward the lit towers under the moon" width="100%" /><br />
+      <sub>The camera moves toward the lit towers under the moon</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./docs/media/tokyo3_show_metro.jpg" alt="From the morning train, the towers clear the rooftops" width="100%" /><br />
+      <sub>From the morning train, the towers clear the rooftops</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./docs/media/tokyo3_show_unit01.jpg" alt="Unit-01’s eyes light up as the elevator locks into place" width="100%" /><br />
+      <sub>Unit-01’s eyes light up as the elevator locks into place</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./docs/media/tokyo3_show_airbus.jpg" alt="An airliner passes over the street, trailing two thin wingtip vortices" width="100%" /><br />
+      <sub>An airliner passes over the street, trailing two thin wingtip vortices</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./docs/media/tokyo3_show_angel.jpg" alt="A low-angle cut frames the Angel’s shoulders against the night sky" width="100%" /><br />
+      <sub>A low-angle cut frames the Angel’s shoulders against the night sky</sub>
+    </td>
+  </tr>
+</table>
+
 ## 📸 Gallery
 
 <table>
@@ -52,37 +96,6 @@ Not many people may ever stumble across it, yet I'll do my best to keep updating
     <td width="50%" align="center">
       <img src="./docs/media/earth_flight.jpg" alt="Intercity flight · A great-circle route over the night globe" width="100%" /><br />
       <sub>Intercity flight · A great-circle route over the night globe</sub>
-    </td>
-  </tr>
-  <tr><th width="50%">Sunrise deployment</th><th width="50%">Angel invasion</th></tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="./docs/media/tokyo3_show_dawn.jpg" alt="Central towers rise beyond the shop signs and power lines at dawn" width="100%" /><br />
-      <sub>Central towers rise beyond the shop signs and power lines at dawn</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="./docs/media/tokyo3_show_invasion.jpg" alt="Rooftop beacons mark the start of retraction under the moon" width="100%" /><br />
-      <sub>Rooftop beacons mark the start of retraction under the moon</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="./docs/media/tokyo3_show_metro.jpg" alt="From the morning train, the towers clear the rooftops" width="100%" /><br />
-      <sub>From the morning train, the towers clear the rooftops</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="./docs/media/tokyo3_show_unit01.jpg" alt="Unit-01’s eyes light up as the elevator locks into place" width="100%" /><br />
-      <sub>Unit-01’s eyes light up as the elevator locks into place</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="./docs/media/tokyo3_show_airbus.jpg" alt="An airliner passes over the street, trailing two thin wingtip vortices" width="100%" /><br />
-      <sub>An airliner passes over the street, trailing two thin wingtip vortices</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="./docs/media/tokyo3_show_angel.jpg" alt="A low-angle cut frames the Angel’s shoulders against the night sky" width="100%" /><br />
-      <sub>A low-angle cut frames the Angel’s shoulders against the night sky</sub>
     </td>
   </tr>
 </table>

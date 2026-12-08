@@ -519,7 +519,7 @@ function sequenceCamera(active){
  }
  lens.frame(1);
 }
-function stopDawn(completed=false){if(dawnRun){leaveShow();civilians.visible=state.p<.068;updateTransit?.leaveWindow();sequenceCamera(false);}dawnStreet?.hide();silhouetteGrade.enabled=false;dawnRun=null;state.demo=false;state.demoPaused=false;$('#btn-dawn')?.classList.remove('active');}
+function stopDawn(completed=false){if(dawnRun){leaveShow(completed);civilians.visible=state.p<.068;updateTransit?.leaveWindow();sequenceCamera(false);}dawnStreet?.hide();silhouetteGrade.enabled=false;dawnRun=null;state.demo=false;state.demoPaused=false;$('#btn-dawn')?.classList.remove('active');}
 const dawnLiftTimes={B:[37,58],D:[16.4,55],F:[39,58],H:[15,55]};
 const facadeCut=67.17,dawnEnd=facadeCut+7.5;
 const morningCuts=[
@@ -689,7 +689,7 @@ const moon=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTextur
 moon.scale.setScalar(950);moon.visible=false;scene.add(moon);
 function endFilm(completed=false){
  if(filmTime===null)return;
- leaveShow();updateTransit.leaveWindow();
+ leaveShow(completed);updateTransit.leaveWindow();
  sequenceCamera(false);
  setEva(state.eva);faceFill.intensity=0;filmTime=null;filmPaused=false;filmButton.setAttribute('aria-pressed','false');
  liftSound.stop();state.goal=state.p===1&&state.perimeter<1?1:null;state.evaGoal=null;updateLiftUI();
@@ -701,10 +701,12 @@ function startInvasion(){
 };
 const showLoad=$('#show-load'), showStatus=showLoad.querySelector('span'), showCancel=showLoad.querySelector('button');
 let showSession=null;
-function leaveShow(){
+function leaveShow(completed=false){
  const session=showSession;
  if(!session)return;
  showSession=null;session.controller.abort();showLoad.hidden=true;
+ document.body.classList.remove('show-with-music');
+ if(!completed)portal.music.restoreShowTrack();
  document.body.classList.toggle('clean-ui',session.wasClean);
 }
 function cancelShow(){
@@ -719,6 +721,7 @@ async function enterShow(kind){
  cancelShow();resetSequenceScene();
  const session={kind,controller:new AbortController(),wasClean:document.body.classList.contains('clean-ui')};
  showSession=session;
+ portal.music.startShowTrack(kind);
  const zh=state.lang==='zh';
  showStatus.textContent=kind==='invasion'?(zh?'正在准备使徒入侵演出…':'Preparing the Angel sequence…'):(zh?'正在准备日出演出…':'Preparing the sunrise sequence…');
  showCancel.textContent=zh?'取消':'Cancel';
@@ -732,7 +735,7 @@ async function enterShow(kind){
   if(kind==='invasion'){startInvasion();filmFrame(0);}else startDawn();
   // Keep the overlay through the first composed frame, including shader compilation.
   await paintLoading();
-  if(showSession===session)showLoad.hidden=true;
+  if(showSession===session){showLoad.hidden=true;document.body.classList.add('show-with-music');}
  }catch(error){
   if(showSession!==session)return;
   console.error(error);showLoad.classList.add('failed');
@@ -757,11 +760,15 @@ const arrivalFraction=(()=>{
 })();
 function filmFrame(dt){
  filmTime+=dt;
- // Stretch only the final closing stroke. Subsequent cues use the original film clock.
+ const openingEnd=4,windowEnd=9+3/24;
+ const extraWindowTime=2;
+ // Stretch the building motion inside the carriage, then shift all later cuts together.
+ const windowFraction=clamp((filmTime-openingEnd)/(windowEnd-openingEnd+extraWindowTime));
+ const showTime=filmTime-extraWindowTime*windowFraction;
  const closeStart=9+15*(.933-.24)/.76;
  const extra=5;
- const clock=filmTime<closeStart?filmTime:filmTime<24+extra?
-  closeStart+(filmTime-closeStart)*(24-closeStart)/(24+extra-closeStart):filmTime-extra;
+ const clock=showTime<closeStart?showTime:showTime<24+extra?
+  closeStart+(showTime-closeStart)*(24-closeStart)/(24+extra-closeStart):showTime-extra;
  const deployment=clock-24;
  const emerging=clock-Math.min(16,Math.max(0,deployment));
  // Play the ten-second elevator choreography over 24 seconds, keeping
@@ -774,7 +781,6 @@ function filmFrame(dt){
  const site=meta.evaSites.find(s=>s.id==='C'),cos=Math.cos(site.angle),sin=Math.sin(site.angle);
  const local=(v,x,y,z)=>v.set(site.x+x*cos+z*sin,site.y+y,site.z-x*sin+z*cos);
  let mm=32;
- const openingEnd=4,windowEnd=9+3/24;
  if(t>=windowEnd)updateTransit.leaveWindow();
  if(t<24){
   const previous=state.p;
@@ -790,7 +796,7 @@ function filmFrame(dt){
    ft.set(10,859-9*travel,-170);
    mm=52;lens.focusFilm(fp.distanceTo(ft));
   }else if(t<windowEnd){
-   const windowTime=t-openingEnd;
+   const windowTime=filmTime-openingEnd;
    updateTransit.windowPosition(windowTime,fp);
    ft.set(-100,789-35*p,-30);mm=29;
    // Pull focus in diopters from the window surround to the central skyline.
@@ -891,7 +897,7 @@ function commandCity(retract){
 $('#btn-store').onclick=()=>commandCity(true);
 $('#btn-deploy').onclick=()=>commandCity(false);
 
-let previousGoal=1;$('#btn-pause').onclick=()=>{if(filmTime!==null){filmPaused=!filmPaused;if(filmPaused)liftSound.stop();else if(state.p<1)startLiftSound();updateLiftUI();return;}if(state.demo){state.demoPaused=!state.demoPaused;updateLiftUI();return;}if(state.goal===null){state.goal=previousGoal;if(state.goal===1)startLiftSound();}else{liftSound.stop();previousGoal=state.goal;state.goal=null;}updateLiftUI();};
+let previousGoal=1;$('#btn-pause').onclick=()=>{if(filmTime!==null){filmPaused=!filmPaused;if(filmPaused)portal.music.pause();else portal.music.play();if(filmPaused)liftSound.stop();else if(state.p<1)startLiftSound();updateLiftUI();return;}if(state.demo){state.demoPaused=!state.demoPaused;if(state.demoPaused)portal.music.pause();else portal.music.play();updateLiftUI();return;}if(state.goal===null){state.goal=previousGoal;if(state.goal===1)startLiftSound();}else{liftSound.stop();previousGoal=state.goal;state.goal=null;}updateLiftUI();};
 $('#lift-seek').oninput=e=>{liftSound.stop();stopDawn();state.goal=null;setLift(Number(e.target.value)/1000);};
 function setEva(p,arrivalAge=-1){
  state.eva=clamp(p);updateStage?.(state.evaRoute==='school'?0:state.eva,arrivalAge);updateSlope?.(state.evaRoute==='school'?state.eva:0);$('#eva-seek').value=Math.round(state.eva*1000);

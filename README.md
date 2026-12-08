@@ -21,6 +21,50 @@
   <img src="./docs/media/wander_plan_intro.gif" alt="漫游计划 · 开场悬停四城实时预览动图" width="100%" />
 </p>
 
+## 地图更新 · 箱根，第三新东京市
+
+漫游计划的**动漫还原第一弹**，来到了《新世纪福音战士》中的第三新东京市。我们对照动画画面、设定图和箱根实景来选机位，从展望台俯看盆地，也把镜头放到老商店街的屋檐和电线下面，仰看后方的中央楼群。
+
+同一座城市有两段演出。**日出 · 都市展开**里，高楼迎着晨光从商店招牌后缓缓升起。**使徒入侵 · 初号机登场**先推近夜色中的塔楼，再切进地铁车厢，看一排排亮窗沉到近处的屋顶后方，随后转入初号机的升降井。
+
+[进入第三新东京市](https://shanghai.kunkun1023.xyz/tokyo3) · [动画画面与设定参考](docs/tokyo3_anime_shotboard.md) · [十个经典机位与构图](docs/tokyo3_classic_shots.md)
+
+![从行进的地铁车窗望去，中央楼群的灯光逐渐沉到近处屋顶后方](docs/media/tokyo3_metro_retraction.gif)
+
+<table>
+  <tr><th width="50%">日出 · 都市展开</th><th width="50%">使徒入侵 · 初号机登场</th></tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./docs/media/tokyo3_show_dawn.jpg" alt="老商店街屋顶与电线之间，中央塔楼迎着晨光升起" width="100%" /><br />
+      <sub>老商店街屋顶与电线之间，中央塔楼迎着晨光升起</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./docs/media/tokyo3_show_invasion.jpg" alt="月下的楼顶亮着警示灯，镜头沿窗灯向楼群推进" width="100%" /><br />
+      <sub>月下的楼顶亮着警示灯，镜头沿窗灯向楼群推进</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./docs/media/tokyo3_show_metro.jpg" alt="从清晨的车厢望出去，塔楼已越过近处的屋顶" width="100%" /><br />
+      <sub>从清晨的车厢望出去，塔楼已越过近处的屋顶</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./docs/media/tokyo3_show_unit01.jpg" alt="升降台锁止，初号机在井口上方亮眼" width="100%" /><br />
+      <sub>升降台锁止，初号机在井口上方亮眼</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./docs/media/tokyo3_show_airbus.jpg" alt="客机从街口低掠，两道白色翼迹划过天空" width="100%" /><br />
+      <sub>客机从街口低掠，两道白色翼迹划过天空</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./docs/media/tokyo3_show_angel.jpg" alt="镜头切到低处，使徒的肩部轮廓压住夜空" width="100%" /><br />
+      <sub>镜头切到低处，使徒的肩部轮廓压住夜空</sub>
+    </td>
+  </tr>
+</table>
+
 ## 📸 实景画廊 / Visual Showcase
 
 <table>
@@ -52,37 +96,6 @@
     <td width="50%" align="center">
       <img src="./docs/media/earth_flight.jpg" alt="漫游计划 · 3D 地球大圆航线跨城飞行模拟" width="100%" /><br />
       <sub><b>✈️ 3D 地球大圆航线飞行</b> — 实时球面航迹 × 跨海巡航遥测 × 昼夜氛围自动同步</sub>
-    </td>
-  </tr>
-  <tr><th width="50%">日出 · 都市展开</th><th width="50%">使徒入侵 · 初号机登场</th></tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="./docs/media/tokyo3_show_dawn.jpg" alt="老商店街屋顶与电线之间，中央塔楼迎着晨光升起" width="100%" /><br />
-      <sub>老商店街屋顶与电线之间，中央塔楼迎着晨光升起</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="./docs/media/tokyo3_show_invasion.jpg" alt="月下的楼顶亮着警示灯，镜头贴近时街区开始收纳" width="100%" /><br />
-      <sub>月下的楼顶亮着警示灯，镜头贴近时街区开始收纳</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="./docs/media/tokyo3_show_metro.jpg" alt="从清晨的车厢望出去，塔楼已越过近处的屋顶" width="100%" /><br />
-      <sub>从清晨的车厢望出去，塔楼已越过近处的屋顶</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="./docs/media/tokyo3_show_unit01.jpg" alt="升降台锁止，初号机在井口上方亮眼" width="100%" /><br />
-      <sub>升降台锁止，初号机在井口上方亮眼</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="./docs/media/tokyo3_show_airbus.jpg" alt="客机从街口低掠，两道白色翼迹划过天空" width="100%" /><br />
-      <sub>客机从街口低掠，两道白色翼迹划过天空</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="./docs/media/tokyo3_show_angel.jpg" alt="镜头切到低处，使徒的肩部轮廓压住夜空" width="100%" /><br />
-      <sub>镜头切到低处，使徒的肩部轮廓压住夜空</sub>
     </td>
   </tr>
 </table>

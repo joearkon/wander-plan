@@ -418,3 +418,10 @@ body:has(#intro:not(.hidden)) #landmark-layer {display:none}
 #show-load.failed i{display:none}
 @keyframes show-turn{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#show-load i{animation:none}}
+
+#show-song{display:none;position:fixed;z-index:45;top:max(14px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));align-items:center;gap:8px;padding:5px 11px 5px 6px;border-radius:20px;background:#10151cbb;color:#f2eadc;font:500 12px/1.2 system-ui;pointer-events:none}
+.show-with-music #show-song:not([hidden]){display:inline-flex}
+.show-with-music:not(.clean-ui) #show-song{top:72px}
+#show-song i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#181b21 0 9%,#e6b56b 10% 24%,transparent 25%),repeating-radial-gradient(circle,transparent 0 2px,#ffffff21 3px),conic-gradient(#20252b,#88939a 55deg,#24292e 100deg,#191d23 200deg,#6e757a 245deg,#20252b 310deg);animation:show-disc-spin 2.8s linear infinite}
+@keyframes show-disc-spin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){#show-song i{animation:none}}

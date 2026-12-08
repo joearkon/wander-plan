@@ -2054,7 +2054,35 @@
       renderMusicText();
       if(play) musicPlay(true);
     }
+    let scoreReturn=null;
+    function startShowTrack(kind){
+      const index=cityTracks?.findIndex(track=>track.src==='/score-local/'+kind+'.mp3');
+      if(index==null||index<0)return;
+      if(!scoreReturn)scoreReturn={index:cityTrack,second,playing:!musicAudio.paused||musicResumePending};
+      cityTrack=index;
+      selectTrack(false,false);
+      musicAudio.loop=false;
+      musicPlay();
+    }
+    function restoreShowTrack(){
+      if(!scoreReturn)return;
+      const saved=scoreReturn;scoreReturn=null;
+      cityTrack=saved.index;
+      selectTrack(saved.second,false);
+      musicAudio.loop=mode==='repeat';
+      if(saved.playing)musicPlay(true);
+    }
+    const disc=document.getElementById('show-song');
+    if(disc){
+      const sync=event=>{
+        const playing=event.type==='playing'&&!musicAudio.paused&&scoreReturn;
+        disc.hidden=!playing;
+        if(playing)disc.querySelector('span').textContent=cityTracks[cityTrack].title;
+      };
+      for(const name of ['playing','waiting','pause','ended','emptied','error'])musicAudio.addEventListener(name,sync);
+    }
     switcher.onclick=()=>{
+      if(scoreReturn){scoreReturn=null;musicAudio.loop=mode==='repeat';if(disc)disc.hidden=true;}
       if(!cityTracks)return secondary ? selectTrack(!second) : picker.click();
       const useSecondary=!second && cityTrack===cityTracks.length-1 && !!secondary;
       cityTrack=second ? 0 : (cityTrack+1)%cityTracks.length;
@@ -2079,6 +2107,7 @@
       else if(!musicPlaying) musicPlay(true);
     };
     musicAudio.addEventListener('error',()=>{
+      if(scoreReturn){restoreShowTrack();return;}
       if(!second)return;
       selectTrack(false,false);
       switcher.textContent=lang==='en'?'Retry':'重试';
@@ -2221,6 +2250,7 @@
       }
     });
     musicAudio.addEventListener('ended', () => {
+      if(scoreReturn){restoreShowTrack();return;}
       if (!cityTracks && secondary && (mode==='list' || (mode==='order'&&!second))) {
         selectTrack(!second);
       } else if(mode==='order'&&second) {
@@ -2395,6 +2425,7 @@
       arrivalParams,
       cities: CITIES,
       music: {
+        startShowTrack,restoreShowTrack,
         play: musicPlay,
         pause: musicPause,
         stop: musicStop,

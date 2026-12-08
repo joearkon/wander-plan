@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>漫游计划 · 第三新东京市 10 大经典机位重构分镜表</title>
+<style>
+  :root {
+    --bg: #080b12;
+    --card: linear-gradient(160deg, rgba(22, 28, 40, 0.92), rgba(11, 15, 24, 0.96));
+    --accent: #f59e0b;
+    --accent-bright: #fde68a;
+    --crimson: #ef4444;
+    --line: rgba(255, 255, 255, 0.12);
+    --accent-line: rgba(245, 158, 11, 0.45);
+    --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+    --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(ellipse at 18% 0%, rgba(245, 158, 11, 0.12) 0%, transparent 45%),
+      radial-gradient(ellipse at 85% 15%, rgba(239, 68, 68, 0.10) 0%, transparent 42%),
+      var(--bg);
+    color: #eef2f6;
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+    padding: 36px 24px 110px;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+
+  /* Header */
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px;
+    padding-bottom: 22px; margin-bottom: 24px;
+    border-bottom: 1px solid rgba(245, 158, 11, 0.25);
+  }
+  .eyebrow {
+    font-size: 11px; font-weight: 800; letter-spacing: 0.34em; color: var(--accent-bright);
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  h1 {
+    font-family: var(--serif); font-size: clamp(28px, 3.6vw, 44px); font-weight: 900;
+    letter-spacing: 0.10em; color: #fff; line-height: 1.12;
+    transform: scaleY(1.06); transform-origin: left bottom;
+  }
+  .lead {
+    margin-top: 10px; font-size: 13.5px; color: #94a3b8; max-width: 680px; line-height: 1.7;
+  }
+  .filters {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .filter-btn {
+    border: 1px solid var(--line); background: rgba(255,255,255,0.05);
+    color: #cbd5e1; padding: 7px 14px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s;
+  }
+  .filter-btn:hover { border-color: var(--accent-line); color: #fff; }
+  .filter-btn.active {
+    background: rgba(245, 158, 11, 0.22); border-color: var(--accent);
+    color: var(--accent-bright); box-shadow: 0 0 16px rgba(245, 158, 11, 0.20);
+  }
+
+  /* Grid */
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 20px;
+  }
+  .shot-card {
+    position: relative; background: var(--card);
+    border: 1px solid var(--line); border-top: 2px solid var(--accent-line);
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  }
+  .shot-card:hover {
+    transform: translateY(-4px); border-color: var(--accent);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.62);
+  }
+  .shot-card.unselected { opacity: 0.45; filter: grayscale(0.45); }
+  .thumb-wrap {
+    position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #05070d; cursor: zoom-in;
+  }
+  .thumb-wrap img {
+    width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease;
+  }
+  .shot-card:hover .thumb-wrap img { transform: scale(1.04); }
+  .thumb-badge {
+    position: absolute; top: 10px; left: 10px;
+    padding: 3px 9px; border-radius: 4px;
+    background: rgba(10, 14, 24, 0.84); backdrop-filter: blur(8px);
+    border: 1px solid var(--accent-line); border-left: 3px solid var(--accent);
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--accent-bright);
+  }
+  .pick-toggle {
+    position: absolute; top: 10px; right: 16px;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 999px; cursor: pointer;
+    background: rgba(10, 14, 24, 0.86); border: 1px solid rgba(255,255,255,0.22);
+    font-size: 11px; font-weight: 700; color: #f8fafc;
+  }
+  .pick-toggle input { accent-color: var(--accent); cursor: pointer; }
+  .body { padding: 15px 17px 17px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .shot-title { font-family: var(--serif); font-size: 19px; font-weight: 800; color: #fff; letter-spacing: 0.04em; }
+  .ref-tag { font-size: 10.5px; color: #fca5a5; font-weight: 700; white-space: nowrap; }
+  .desc { font-size: 12.5px; color: #cbd5e1; line-height: 1.65; }
+  .specs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    padding: 9px 10px; border-radius: 8px;
+    background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.08);
+    font-size: 11px; color: #94a3b8;
+  }
+  .specs b { color: var(--accent-bright); font-weight: 700; }
+  .layers {
+    font-size: 11.5px; line-height: 1.6; color: #b6c4d6;
+    border-left: 2px solid var(--accent-line); padding-left: 10px;
+  }
+  .layers span { color: var(--accent-bright); font-weight: 700; }
+
+  /* Floating Action Bar */
+  .dock-bar {
+    position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 40;
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding: 11px 18px; border-radius: 999px;
+    background: rgba(10, 14, 24, 0.92); backdrop-filter: blur(18px);
+    border: 1px solid var(--accent-line);
+    box-shadow: 0 18px 44px rgba(0,0,0,0.72);
+  }
+  .dock-count { font-size: 12.5px; color: #cbd5e1; font-weight: 600; }
+  .dock-count b { color: var(--accent-bright); }
+  .copy-btn {
+    border: none; border-radius: 999px; padding: 8px 18px;
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    color: #0b1120; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.32);
+    transition: transform 0.16s, filter 0.16s;
+  }
+  .copy-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  .toast {
+    position: fixed; top: 22px; right: 24px; z-index: 60;
+    padding: 10px 16px; border-radius: 10px;
+    background: rgba(16, 185, 129, 0.92); color: #052e16;
+    font-size: 12.5px; font-weight: 800; opacity: 0; pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .toast.show { opacity: 1; }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 80; background: rgba(4, 6, 12, 0.90);
+    backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center;
+    padding: 28px; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 92vw; max-height: 88vh; border-radius: 10px; border: 1px solid var(--accent-line); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">WANDER PLAN · TOKYO-III // DIRECTOR'S SHOTBOARD</div>
+      <h1>第三新东京市 · 10 大经典机位重构方案</h1>
+      <p class="lead">
+        摒弃杂乱的 30 个测试机位，围绕《新世纪福音战士》（TV 版 + 新剧场版《序/破》）最具辨识度的镜头语言重构为 10 个电影级精选机位。勾选你想要的机位，点击底部按钮即可一键生成发给 Codex 的精确机位规范。
+      </p>
+    </div>
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-act="all">全部 10 个经典机位</button>
+      <button class="filter-btn" data-act="act1">第一幕 · 光影与初见</button>
+      <button class="filter-btn" data-act="act2">第二幕 · 要塞与机械</button>
+      <button class="filter-btn" data-act="act3">第三幕 · 角色圣地</button>
+    </div>
+  </header>
+
+  <main class="grid" id="grid"></main>
+</div>
+
+<div class="dock-bar">
+  <div class="dock-count">已勾选 <b id="sel-count">10</b> / 10 个经典机位</div>
+  <button class="copy-btn" id="btn-copy">📋 一键复制已选机位指令给 Codex</button>
+</div>
+<div class="toast" id="toast">已复制到剪贴板，直接粘贴发给 Codex 即可！</div>
+<div class="lightbox" id="lightbox"><img id="lb-img" src="" alt="" /></div>
+
+<script>
+const SHOTS = [
+  {
+    id: '01_street_sunset',
+    act: 'act1',
+    actLabel: 'ACT 01 · 开场首选',
+    title: '01 · 夕照旧街与电线杆',
+    ref: 'TV 第 1 话 / 《序》经典仰拍',
+    img: 'media/tokyo3_reference/01_street_sunset.jpg',
+    mm: '92 mm 中长焦',
+    tod: '夕照 (sunset)',
+    motion: '极缓慢水平视差推镜',
+    preset: 'oldstreet',
+    desc: '庵野秀明最具代表性的“电线杆 + 巨型都市”构图，最适合作为第三新东京市开场主画面。',
+    layers: '<span>前景</span> 电线杆、斜拉输电线与暗调街巷招牌（外石金融 3F） ｜ <span>中景</span> 映满晚霞云影的中央武装大楼 ｜ <span>后景</span> 紫红琥珀暮色天际',
+  },
+  {
+    id: '02_park_overlook',
+    act: 'act1',
+    actLabel: 'ACT 01 · 经典全景',
+    title: '02 · 展望台落日与盆地全景',
+    ref: '《序》美里带真嗣俯瞰全城',
+    img: 'media/tokyo3_reference/02_park_overlook.jpg',
+    mm: '35 mm 广角',
+    tod: '夕照 / 清晨',
+    motion: '静止宽银幕 / 缓慢摇镜',
+    preset: 'park',
+    desc: '最具史诗感的“棋盘式俯瞰”定场镜头：让观众一眼看清箱根火山口盆地与中央 63 栋武装大楼的空间关系。',
+    layers: '<span>前景</span> 展望台木栏杆与树冠剪影 ｜ <span>中景</span> 亮起灯火与红灯的中央楼群 ｜ <span>后景</span> 落日、箱根群山与远景富士山轮廓',
+  },
+  {
+    id: '03_sunrise_deploy',
+    act: 'act1',
+    actLabel: 'ACT 01 · 机械唤醒',
+    title: '03 · 日出 · 武装都市展开',
+    ref: '《序》清晨大楼从地下隆隆升起',
+    img: 'media/tokyo3_reference/03_sunrise_deploy.jpg',
+    mm: '50 mm 标准',
+    tod: '清晨 (dawn)',
+    motion: '配合都市展开动画缓慢仰摇',
+    preset: 'dawn_deploy',
+    desc: 'EVA 最令人屏息的机械浪漫：朝阳斜照下，整座城市像精密齿轮一样从地下升起并咔嗒锁死。',
+    layers: '<span>前景</span> 地表装甲井口与道路分流岛 ｜ <span>中景</span> 正在错落上升的钢铁摩天楼群 ｜ <span>后景</span> 清晨逆光薄雾与山脊',
+  },
+  {
+    id: '04_solar_collectors',
+    act: 'act2',
+    actLabel: 'ACT 02 · 标志地标',
+    title: '04 · 六座集光大楼与芦之湖',
+    ref: '《破》湖畔集光塔群名场面',
+    img: 'media/tokyo3_reference/04_solar_collectors.jpg',
+    mm: '35 mm 广角',
+    tod: '夕照 / 日间',
+    motion: '高空缓慢环绕',
+    preset: 'newcity',
+    desc: '新剧场版最具科幻建筑美学的标志物：6 座巨型弧形集光大楼沿芦之湖北岸弧线排布，镜面反射天光。',
+    layers: '<span>前景</span> 六座高反射金属弧面集光塔 ｜ <span>中景</span> 芦之湖金色波光与半水上圆顶 ｜ <span>后景</span> 层叠箱根外轮山',
+  },
+  {
+    id: '05_watercity_fleet',
+    act: 'act2',
+    actLabel: 'ACT 02 · 水上防线',
+    title: '05 · 半水上都市与防卫舰队',
+    ref: '《破》芦之湖水上设施与军舰',
+    img: 'media/tokyo3_reference/05_watercity_fleet.jpg',
+    mm: '40 mm 标准',
+    tod: '蓝调 / 夜晚',
+    motion: '低空贴湖面缓缓掠过',
+    preset: 'watercity',
+    desc: '水面倒映集光大楼与巡洋舰灯光，展现芦之湖“风景名胜 × 军事防线”的强烈表里反差。',
+    layers: '<span>前景</span> 两艘带红吃水线的湖上巡洋舰 ｜ <span>中景</span> 半水上圆顶建筑与栈桥倒影 ｜ <span>后景</span> 集光大楼与灯火市区',
+  },
+  {
+    id: '06_stowed_fortress',
+    act: 'act2',
+    actLabel: 'ACT 02 · 迎击形态',
+    title: '06 · 战时全收纳 · 装甲地表',
+    ref: '使徒来袭 · 城市沉入地下',
+    img: 'media/tokyo3_reference/06_stowed_fortress.jpg',
+    mm: '45 mm 标准',
+    tod: '夕照 (战斗收纳 100%)',
+    motion: '高位俯瞰战术网格',
+    preset: 'stowed',
+    desc: '所有高楼完全隐入地下后的肃杀战场：夕阳拉出极长阴影，炮塔与隐藏装备舱进入一级迎击戒备。',
+    layers: '<span>前景</span> 闭合的 9 组巨型装甲井盖 ｜ <span>中景</span> 升起的防卫炮塔与空旷战区 ｜ <span>后景</span> 夕照山脊高压铁塔群',
+  },
+  {
+    id: '07_unit01_launch',
+    act: 'act2',
+    actLabel: 'ACT 02 · 核心演出',
+    title: '07 · 深夜 · 初号机紧急出击',
+    ref: 'TV 第 1 话 / 《序》初号机登场',
+    img: 'media/tokyo3_reference/07_unit01_launch.jpg',
+    mm: '35 mm 低角仰拍',
+    tod: '深夜 (midnight)',
+    motion: '仰拍推近 + 探照灯扫光',
+    preset: 'unit01_launch',
+    desc: '粉丝最燃打卡点：低角度仰望初号机从地下弹射口升起、接入脐带供电桩的震撼巨物压迫感。',
+    layers: '<span>前景</span> 街道灯柱与警戒路障 ｜ <span>中景</span> 发光绿纹初号机与供电塔架 ｜ <span>后景</span> 深夜高楼剪影与冷蓝夜空',
+  },
+  {
+    id: '08_school_launch',
+    act: 'act3',
+    actLabel: 'ACT 03 · 圣地巡礼',
+    title: '08 · 第一中学与校旁出击口',
+    ref: '主角校园日常 × 隐蔽出击轨',
+    img: 'media/tokyo3_reference/08_school_launch.jpg',
+    mm: '32 mm 广角',
+    tod: '日间 (day)',
+    motion: '天台俯视 / 校门平视',
+    preset: 'school',
+    desc: '最经典的 EVA 反差感：蝉鸣烈日下的宁静校园天台，一墙之隔就是直通地下的冷峻 EVA 倾斜出击轨。',
+    layers: '<span>前景</span> 第一中学校舍、围网与操场 ｜ <span>中景</span> 校旁山坡双轨出击口 ｜ <span>后景</span> 郁郁葱葱的箱根夏日林带',
+  },
+  {
+    id: '09_oldtown_blue',
+    act: 'act3',
+    actLabel: 'ACT 03 · 静止空镜',
+    title: '09 · 湖东南旧街与蓝调暮色',
+    ref: '箱根老街 · 庵野式“间”镜头',
+    img: 'media/tokyo3_reference/09_oldtown_blue.jpg',
+    mm: '50 mm 标准',
+    tod: '蓝调 (blue)',
+    motion: '极轻微呼吸感静止镜',
+    preset: 'oldtown',
+    desc: '战火之外的温柔留白：蓝调时分老街暖灯初上，适合配着萨克斯 BGM 慢慢欣赏与保存明信片。',
+    layers: '<span>前景</span> 湖岸老街民宅与暖色窗灯 ｜ <span>中景</span> 蜿蜒山道与路灯车流 ｜ <span>后景</span> 沉入深蓝暮色的群山剪影',
+  },
+  {
+    id: '10_misato_rei',
+    act: 'act3',
+    actLabel: 'ACT 03 · 角色故居',
+    title: '10 · 美里公寓与绫波 402 室',
+    ref: '高地公寓望城 / 402 室冷清外廊',
+    img: 'media/tokyo3_reference/10_misato_rei.jpg',
+    mm: '35–50 mm',
+    tod: '清晨 / 夕照',
+    motion: '双子机位一键切换',
+    preset: 'misato',
+    desc: '把原列表分散的美里山洞/公寓与绫波外廊/402 室收拢成一组“角色居所打卡”，让粉丝一眼找到情怀点。',
+    layers: '<span>前景</span> 公寓阳台栏杆或四层水泥外廊 ｜ <span>中景</span> 盘山车行道与居民区 ｜ <span>后景</span> 远处拔地而起的中央要塞天际线',
+  },
+];
+
+const selected = new Set(SHOTS.map(s => s.id));
+let curAct = 'all';
+
+function render() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  SHOTS.filter(s => curAct === 'all' || s.act === curAct).forEach(s => {
+    const isSel = selected.has(s.id);
+    const card = document.createElement('article');
+    card.className = 'shot-card' + (isSel ? '' : ' unselected');
+    card.innerHTML = `
+      <div class="thumb-wrap" data-img="${s.img}">
+        <img src="${s.img}" alt="${s.title}" loading="lazy" />
+        <span class="thumb-badge">${s.actLabel}</span>
+        <label class="pick-toggle" onclick="event.stopPropagation()">
+          <input type="checkbox" ${isSel ? 'checked' : ''} data-pick="${s.id}" />
+          <span>${isSel ? '保留此机位' : '已剔除'}</span>
+        </label>
+      </div>
+      <div class="body">
+        <div class="title-row">
+          <div class="shot-title">${s.title}</div>
+          <div class="ref-tag">${s.ref}</div>
+        </div>
+        <p class="desc">${s.desc}</p>
+        <div class="specs">
+          <div>镜头焦距：<b>${s.mm}</b></div>
+          <div>推荐时段：<b>${s.tod}</b></div>
+          <div style="grid-column:1/-1">运镜建议：<b>${s.motion}</b></div>
+        </div>
+        <div class="layers">${s.layers}</div>
+      </div>
+    `;
+    card.querySelector('.thumb-wrap').onclick = () => {
+      document.getElementById('lb-img').src = s.img;
+      document.getElementById('lightbox').classList.add('open');
+    };
+    card.querySelector('input[data-pick]').onchange = (e) => {
+      if (e.target.checked) selected.add(s.id);
+      else selected.delete(s.id);
+      document.getElementById('sel-count').textContent = selected.size;
+      render();
+    };
+    grid.appendChild(card);
+  });
+}
+
+document.getElementById('filters').onclick = (e) => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  curAct = btn.dataset.act;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+  render();
+};
+
+document.getElementById('lightbox').onclick = () => {
+  document.getElementById('lightbox').classList.remove('open');
+};
+
+document.getElementById('btn-copy').onclick = async () => {
+  const chosen = SHOTS.filter(s => selected.has(s.id));
+  const lines = [
+    '请把第三新东京市（hakone_tokyo3/web/tokyo3.mjs）原有的杂乱机位列表全部精简重构，仅保留以下 ' + chosen.length + ' 个 EVA 经典电影级机位（按三幕分组，确保每个机位零穿模、零遮挡，且保留全部 6 档演出时段）：',
+    '',
+    ...chosen.map((s, idx) => `${idx + 1}. 【${s.title}】（参考：${s.ref}）\n   - 焦距：${s.mm} ｜ 推荐时段：${s.tod} ｜ 运镜：${s.motion}\n   - 构图层次：${s.layers.replace(/<[^>]+>/g, '')}`),
+    '',
+    '额外要求：01（oldstreet 夕照）作为默认开场实景机位并修复相机前住宅遮挡；左侧仅保留紧凑下拉+精选快捷按钮，彻底消除滚动条。'
+  ].join('\n');
+  try {
+    await navigator.clipboard.writeText(lines);
+  } catch (_) {
+    const ta = document.createElement('textarea');
+    ta.value = lines; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+};
+
+render();
+</script>
+</body>
+</html>

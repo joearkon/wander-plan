@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EVA 动画原片 & 官方设定 · 第三新东京市经典镜头参考板</title>
+<style>
+  :root {
+    --bg: #070a10;
+    --card: linear-gradient(160deg, rgba(22, 26, 38, 0.94), rgba(10, 13, 22, 0.98));
+    --accent: #f59e0b;
+    --accent-bright: #fde68a;
+    --crimson: #ef4444;
+    --line: rgba(255, 255, 255, 0.12);
+    --accent-line: rgba(245, 158, 11, 0.45);
+    --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+    --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(ellipse at 16% 0%, rgba(239, 68, 68, 0.14) 0%, transparent 42%),
+      radial-gradient(ellipse at 86% 10%, rgba(245, 158, 11, 0.12) 0%, transparent 45%),
+      var(--bg);
+    color: #eef2f6;
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+    padding: 34px 24px 110px;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1320px; margin: 0 auto; }
+
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px;
+    padding-bottom: 20px; margin-bottom: 24px;
+    border-bottom: 1px solid rgba(239, 68, 68, 0.32);
+  }
+  .eyebrow {
+    font-size: 11px; font-weight: 800; letter-spacing: 0.34em; color: #fca5a5;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  h1 {
+    font-family: var(--serif); font-size: clamp(28px, 3.6vw, 44px); font-weight: 900;
+    letter-spacing: 0.10em; color: #fff; line-height: 1.12;
+    transform: scaleY(1.06); transform-origin: left bottom;
+  }
+  .lead {
+    margin-top: 10px; font-size: 13.5px; color: #94a3b8; max-width: 720px; line-height: 1.7;
+  }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filter-btn {
+    border: 1px solid var(--line); background: rgba(255,255,255,0.05);
+    color: #cbd5e1; padding: 7px 14px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s;
+  }
+  .filter-btn:hover { border-color: var(--accent-line); color: #fff; }
+  .filter-btn.active {
+    background: rgba(239, 68, 68, 0.24); border-color: var(--crimson);
+    color: #fecaca; box-shadow: 0 0 16px rgba(239, 68, 68, 0.24);
+  }
+
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 20px;
+  }
+  .shot-card {
+    position: relative; background: var(--card);
+    border: 1px solid var(--line); border-top: 2px solid rgba(239, 68, 68, 0.55);
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  }
+  .shot-card:hover {
+    transform: translateY(-4px); border-color: var(--accent);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.62);
+  }
+  .shot-card.unselected { opacity: 0.42; filter: grayscale(0.5); }
+  .thumb-wrap {
+    position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #04060a; cursor: zoom-in;
+  }
+  .thumb-wrap img {
+    width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease;
+  }
+  .thumb-wrap.contain img { object-fit: contain; background: #0a0e16; }
+  .shot-card:hover .thumb-wrap img { transform: scale(1.04); }
+  .thumb-badge {
+    position: absolute; top: 10px; left: 10px;
+    padding: 3px 9px; border-radius: 4px;
+    background: rgba(12, 8, 12, 0.86); backdrop-filter: blur(8px);
+    border: 1px solid rgba(239, 68, 68, 0.55); border-left: 3px solid var(--crimson);
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; color: #fecaca;
+  }
+  .pick-toggle {
+    position: absolute; top: 10px; right: 16px;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 999px; cursor: pointer;
+    background: rgba(10, 14, 24, 0.88); border: 1px solid rgba(255,255,255,0.22);
+    font-size: 11px; font-weight: 700; color: #f8fafc;
+  }
+  .pick-toggle input { accent-color: var(--accent); cursor: pointer; }
+  .body { padding: 14px 17px 16px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+  .title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .shot-title { font-family: var(--serif); font-size: 18px; font-weight: 800; color: #fff; letter-spacing: 0.04em; }
+  .ref-tag { font-size: 10.5px; color: var(--accent-bright); font-weight: 700; white-space: nowrap; }
+  .desc { font-size: 12.5px; color: #cbd5e1; line-height: 1.65; }
+  .specs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    padding: 8px 10px; border-radius: 8px;
+    background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.08);
+    font-size: 11px; color: #94a3b8;
+  }
+  .specs b { color: var(--accent-bright); font-weight: 700; }
+  .layers {
+    font-size: 11.5px; line-height: 1.6; color: #b6c4d6;
+    border-left: 2px solid var(--accent-line); padding-left: 10px;
+  }
+  .layers span { color: var(--accent-bright); font-weight: 700; }
+
+  .dock-bar {
+    position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 40;
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding: 11px 18px; border-radius: 999px;
+    background: rgba(10, 14, 24, 0.94); backdrop-filter: blur(18px);
+    border: 1px solid var(--accent-line);
+    box-shadow: 0 18px 44px rgba(0,0,0,0.72);
+  }
+  .dock-count { font-size: 12.5px; color: #cbd5e1; font-weight: 600; }
+  .dock-count b { color: var(--accent-bright); }
+  .copy-btn {
+    border: none; border-radius: 999px; padding: 8px 18px;
+    background: linear-gradient(135deg, #ef4444, #f59e0b);
+    color: #fff; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.34);
+    transition: transform 0.16s, filter 0.16s;
+  }
+  .copy-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  .toast {
+    position: fixed; top: 22px; right: 24px; z-index: 60;
+    padding: 10px 16px; border-radius: 10px;
+    background: rgba(16, 185, 129, 0.94); color: #052e16;
+    font-size: 12.5px; font-weight: 800; opacity: 0; pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .toast.show { opacity: 1; }
+  .lightbox {
+    position: fixed; inset: 0; z-index: 80; background: rgba(4, 6, 12, 0.92);
+    backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center;
+    padding: 28px; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 8px; border: 1px solid var(--accent-line); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">NEON GENESIS EVANGELION // ORIGINAL ANIME & REBUILD REFERENCES</div>
+      <h1>EVA 原片与官方设定 · 第三新东京市经典镜头</h1>
+      <p class="lead">
+        全部为《新世纪福音战士》（TV 版 + 新剧场版《序/破》）真实动画原片截帧与官方设定资料（已缓存到本地，点击图片可看高清原图）。勾选你希望在 3D 场景中重新搭建的经典机位，点击底部按钮即可一键导出给 Codex。
+      </p>
+    </div>
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-act="all">全部 14 张原片参考</button>
+      <button class="filter-btn" data-act="city">全景与都市升降</button>
+      <button class="filter-btn" data-act="combat">武装要塞与防卫</button>
+      <button class="filter-btn" data-act="life">日常圣地与设定图</button>
+    </div>
+  </header>
+
+  <main class="grid" id="grid"></main>
+</div>
+
+<div class="dock-bar">
+  <div class="dock-count">已勾选 <b id="sel-count">10</b> / 14 个原片参考</div>
+  <button class="copy-btn" id="btn-copy">📋 一键复制已选原片机位规范给 Codex</button>
+</div>
+<div class="toast" id="toast">已复制到剪贴板，可直接粘贴发给 Codex！</div>
+<div class="lightbox" id="lightbox"><img id="lb-img" src="" alt="" /></div>
+
+<script>
+const ITEMS = [
+  {
+    id: '01_rebuild_overlook',
+    cat: 'city',
+    badge: '新剧场版《序》',
+    title: '01 · 展望台落日俯瞰全景',
+    ref: 'Rebuild 1.0 · 美里与真嗣',
+    img: 'media/tokyo3_reference/01_rebuild_overlook.jpg',
+    mm: '35 mm 广角俯拍',
+    tod: '夕照 / 清晨',
+    picked: true,
+    desc: '新剧场版《序》最具标志性的“棋盘俯瞰”名场面：美里带真嗣站在山坡展望台俯瞰整座从地下升起的第三新东京市。',
+    layers: '<span>机位要点</span> 前景展望台护栏与山坡绿地 ｜ 中景密集摩天楼群与几何地块 ｜ 后景箱根群山与远眺富士山',
+  },
+  {
+    id: '02_rebuild_rising_buildings',
+    cat: 'city',
+    badge: '新剧场版《序》',
+    title: '02 · 清晨武装大楼隆隆升起',
+    ref: 'Rebuild 1.0 · 都市展开',
+    img: 'media/tokyo3_reference/02_rebuild_rising_buildings.jpg',
+    mm: '50 mm 低角仰拍',
+    tod: '清晨 (dawn)',
+    picked: true,
+    desc: '清晨阳光照进钢铁丛林，整栋整栋的高楼从地下装甲井中缓慢升起锁定，展现第三新东京市最震撼的机械生命力。',
+    layers: '<span>机位要点</span> 低机位贴近街道仰拍，强透视拉高建筑体量，配合清晨斜射逆光与机械展开动画',
+  },
+  {
+    id: '03_nge_panorama_comp',
+    cat: 'city',
+    badge: '原画合成长镜头',
+    title: '03 · 宽银幕盆地全景（原画 C089）',
+    ref: 'TV 原画合成长卷',
+    img: 'media/tokyo3_reference/03_nge_panorama_comp.jpg',
+    mm: '28 mm 超宽横摇',
+    tod: '日间 / 夕照',
+    contain: true,
+    picked: true,
+    desc: '经典宽幅背景原画合成图（C089），最适合做成 3D 里的水平慢速摇镜（Pan），一镜扫过整片箱根火山口与要塞天际线。',
+    layers: '<span>机位要点</span> 高位远景横向扫视，突出四周环山、中间盆地与高耸中央楼群的尺度反差',
+  },
+  {
+    id: '04_nge_tokyo3_basin',
+    cat: 'city',
+    badge: 'TV 经典定场镜',
+    title: '04 · 盆地中央楼群定场全景',
+    ref: 'NGE TV 经典俯瞰',
+    img: 'media/tokyo3_reference/04_nge_tokyo3_basin.jpg',
+    mm: '45 mm 中景俯瞰',
+    tod: '夕照 / 日间',
+    picked: true,
+    desc: '最经典的 TV 版第三新东京市主视角，画面构图紧凑有力，非常适合作为“全城总览”默认机位。',
+    layers: '<span>机位要点</span> 45° 斜俯角居中构图，清晰展示中央区建筑密度、网格道路与外围山脊',
+  },
+  {
+    id: '05_nge02_city_63',
+    cat: 'city',
+    badge: 'TV 第 2 话',
+    title: '05 · 城市街区与巨楼仰望（其一）',
+    ref: 'NGE EP.02 · 街景仰拍',
+    img: 'media/tokyo3_reference/05_nge02_city_63.jpg',
+    mm: '70–85 mm 中长焦',
+    tod: '日间 / 夕照',
+    picked: true,
+    desc: 'TV 第 2 话原片实景：从贴近日常街道的视角望向高耸的装甲化大楼，极具真实日本都市与科幻要塞交织感。',
+    layers: '<span>机位要点</span> 街道高度平视略仰，利用中长焦压缩楼距，突出建筑立面百叶与装甲结构',
+  },
+  {
+    id: '06_nge02_city_67',
+    cat: 'city',
+    badge: 'TV 第 2 话',
+    title: '06 · 城市街区与升降机构（其二）',
+    ref: 'NGE EP.02 · 建筑群',
+    img: 'media/tokyo3_reference/06_nge02_city_67.jpg',
+    mm: '50 mm 标准',
+    tod: '清晨 / 日间',
+    picked: true,
+    desc: 'TV 第 2 话原片镜头，适合展示建筑群之间错落的基座平台、高架路网与都市展开层次。',
+    layers: '<span>机位要点</span> 中高机位斜拍街道峡谷，看清大楼底部基座与路面分缝',
+  },
+  {
+    id: '07_missile_tower',
+    cat: 'combat',
+    badge: '迎击要塞武装',
+    title: '07 · 武装大楼导弹防卫塔展开',
+    ref: 'TV 原片 · 武装塔特写',
+    img: 'media/tokyo3_reference/07_missile_tower.jpg',
+    mm: '65 mm 特写仰拍',
+    tod: '夕照 / 蓝调',
+    picked: true,
+    desc: '平时伪装成普通写字楼的建筑展开装甲外板、露出密集导弹发射巢的经典军武特写镜头！',
+    layers: '<span>机位要点</span> 贴近武装大楼侧上方特写，重点展示炮塔/导弹巢机械展开与金属质感',
+  },
+  {
+    id: '08_mountain_defense',
+    cat: 'combat',
+    badge: '迎击要塞武装',
+    title: '08 · 箱根山体防卫炮台阵地',
+    ref: 'TV 原片 · 山腹炮台',
+    img: 'media/tokyo3_reference/08_mountain_defense.jpg',
+    mm: '50 mm 斜角俯仰',
+    tod: '日间 / 夕照',
+    picked: true,
+    desc: '隐蔽在箱根翠绿山坡中的混凝土装甲炮台阵地，完美体现“自然山林里藏着重火力要塞”的反差美学。',
+    layers: '<span>机位要点</span> 结合箱根山坡地形与林带，将山体装甲炮台置于画面黄金分割位',
+  },
+  {
+    id: '09_vls_silo',
+    cat: 'combat',
+    badge: '迎击要塞武装',
+    title: '09 · 地表垂直发射井（VLS）',
+    ref: 'TV 原片 · 地下发射井',
+    img: 'media/tokyo3_reference/09_vls_silo.jpg',
+    mm: '40 mm 俯角特写',
+    tod: '战斗收纳状态',
+    picked: true,
+    desc: '大楼沉入地下后，地表装甲盖板打开露出的重型垂直发射井与补给口，最适合联动右侧“战斗收纳”状态。',
+    layers: '<span>机位要点</span> 战斗收纳 100% 后的低空俯拍，突出装甲井盖、警戒条纹与地下机械深井',
+  },
+  {
+    id: '10_hakone_cable_car',
+    cat: 'life',
+    badge: '箱根日常圣地',
+    title: '10 · 箱根空中缆车与山脊电网',
+    ref: 'TV 原片 · 箱根缆车',
+    img: 'media/tokyo3_reference/10_hakone_cable_car.jpg',
+    mm: '50 mm 跟拍视角',
+    tod: '日间 / 夕照',
+    picked: true,
+    desc: '箱根空中缆车缓缓划过群山与高压电线之间——既有浓浓的箱根旅游圣地感，又有 EVA 标志性的索道与电线剪影。',
+    layers: '<span>机位要点</span> 斜拍缆车车厢与钢索延伸线，后景衔接芦之湖与群山',
+  },
+  {
+    id: '11_tokyo3_school',
+    cat: 'life',
+    badge: '角色日常圣地',
+    title: '11 · 第三新东京市第一中学',
+    ref: '官方设定 · 第一中学',
+    img: 'media/tokyo3_reference/11_tokyo3_school.jpg',
+    mm: '35 mm 广角',
+    tod: '日间 (晴昼)',
+    picked: false,
+    desc: '真嗣、绫波丽与明日香日常上课的第一中学，教学楼、操场与一墙之隔的山坡出击口构成最经典的 EVA 日常舞台。',
+    layers: '<span>机位要点</span> 校园天台或校前街道仰望教学楼，保留操场、围网与山坡背景',
+  },
+  {
+    id: '12_misato_apartment',
+    cat: 'life',
+    badge: '角色日常圣地',
+    title: '12 · 美里高地公寓外观',
+    ref: 'TV 原片 · 美里公寓',
+    img: 'media/tokyo3_reference/12_misato_apartment.jpg',
+    mm: '45 mm 平视',
+    tod: '清晨 / 夕照',
+    picked: false,
+    desc: '坐落在山坡上的现代集合住宅，真嗣在第三新东京市的“家”，楼下经常停着美里的蓝色 Alpine A310 跑车。',
+    layers: '<span>机位要点</span> 公寓外立面、阳台栏杆与下方盘山公路同框',
+  },
+  {
+    id: '13_hakone_compare',
+    cat: 'life',
+    badge: '现实对照考据',
+    title: '13 · 箱根真实地形与动画对照',
+    ref: '圣地巡礼 · 地理考据',
+    img: 'media/tokyo3_reference/13_hakone_compare.jpg',
+    mm: '参考资料',
+    tod: '地理校对',
+    contain: true,
+    picked: false,
+    desc: '动画中第三新东京市与现实神奈川县箱根町、芦之湖的实景地理对照，可用于校准 3D 场景中的山脊线与湖岸机位。',
+    layers: '<span>用途</span> 供重设机位时核对真实芦之湖岸线、桃源台与外轮山轮廓',
+  },
+  {
+    id: '14_official_tokyo3_map',
+    cat: 'life',
+    badge: '官方超清总图',
+    title: '14 · 第三新东京市官方地理总图',
+    ref: '官方设定 · 全市分区图',
+    img: 'media/tokyo3_reference/14_official_tokyo3_map.jpg',
+    mm: '全局规划图',
+    tod: '全城布局',
+    contain: true,
+    picked: false,
+    desc: '官方高精度第三新东京市全区分布图，清晰标明了中央区、集光大楼、芦之湖、第一中学与周边山体防线的精确方位。',
+    layers: '<span>用途</span> 供重新设计右侧“箱根战术雷达图”与精选 8~10 个主打卡点位时直接对照',
+  },
+];
+
+const selected = new Set(ITEMS.filter(i => i.picked).map(i => i.id));
+let curCat = 'all';
+
+function render() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  ITEMS.filter(s => curCat === 'all' || s.cat === curCat).forEach(s => {
+    const isSel = selected.has(s.id);
+    const card = document.createElement('article');
+    card.className = 'shot-card' + (isSel ? '' : ' unselected');
+    card.innerHTML = `
+      <div class="thumb-wrap ${s.contain ? 'contain' : ''}" data-img="${s.img}">
+        <img src="${s.img}" alt="${s.title}" loading="lazy" />
+        <span class="thumb-badge">${s.badge}</span>
+        <label class="pick-toggle" onclick="event.stopPropagation()">
+          <input type="checkbox" ${isSel ? 'checked' : ''} data-pick="${s.id}" />
+          <span>${isSel ? '选入新机位' : '仅作参考'}</span>
+        </label>
+      </div>
+      <div class="body">
+        <div class="title-row">
+          <div class="shot-title">${s.title}</div>
+          <div class="ref-tag">${s.ref}</div>
+        </div>
+        <p class="desc">${s.desc}</p>
+        <div class="specs">
+          <div>建议焦距：<b>${s.mm}</b></div>
+          <div>推荐时段：<b>${s.tod}</b></div>
+        </div>
+        <div class="layers">${s.layers}</div>
+      </div>
+    `;
+    card.querySelector('.thumb-wrap').onclick = () => {
+      document.getElementById('lb-img').src = s.img;
+      document.getElementById('lightbox').classList.add('open');
+    };
+    card.querySelector('input[data-pick]').onchange = (e) => {
+      if (e.target.checked) selected.add(s.id);
+      else selected.delete(s.id);
+      document.getElementById('sel-count').textContent = selected.size;
+      render();
+    };
+    grid.appendChild(card);
+  });
+  document.getElementById('sel-count').textContent = selected.size;
+}
+
+document.getElementById('filters').onclick = (e) => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  curCat = btn.dataset.act;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+  render();
+};
+
+document.getElementById('lightbox').onclick = () => {
+  document.getElementById('lightbox').classList.remove('open');
+};
+
+document.getElementById('btn-copy').onclick = async () => {
+  const chosen = ITEMS.filter(s => selected.has(s.id));
+  const lines = [
+    '请废弃第三新东京市（hakone_tokyo3/web/tokyo3.mjs）原有杂乱的机位列表，严格对照 hakone_tokyo3/references/anime_shotboard/ 下的 EVA 动画原片截图，重新搭建以下 ' + chosen.length + ' 个经典机位（保留全部 6 档演出时段，确保每个机位零穿模、零遮挡）：',
+    '',
+    ...chosen.map((s, idx) => `${idx + 1}. 【${s.title}】（原片参考图：${s.img.split('/').pop()} ｜ ${s.ref}）\n   - 建议焦距：${s.mm} ｜ 推荐时段：${s.tod}\n   - 构图要求：${s.layers.replace(/<[^>]+>/g, '')}`),
+  ].join('\n');
+  try {
+    await navigator.clipboard.writeText(lines);
+  } catch (_) {
+    const ta = document.createElement('textarea');
+    ta.value = lines; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+};
+
+render();
+</script>
+</body>
+</html>
