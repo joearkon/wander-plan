@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
@@ -1001,7 +1001,8 @@ const skyDome = new THREE.Mesh(
       varying vec3 vDir;
       void main() {
         vDir = normalize(position);
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        vec4 clip = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0);
+        gl_Position = clip.xyww;
       }
     `,
     fragmentShader: `
@@ -1106,6 +1107,10 @@ const skyDome = new THREE.Mesh(
     `,
   })
 );
+// Draw the sky behind geometry, independent of camera translation and far-plane clipping.
+skyDome.frustumCulled = false;
+skyDome.renderOrder = -1000;
+skyDome.material.depthTest = false;
 scene3D.add(skyDome);
 
 // 1b. 360-deg Far-Horizon Atmospheric Mist Veil Cylinder (r = 7800m -> ZERO curved edge even from 1500m high!)
@@ -1230,8 +1235,9 @@ const cam3D = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHe
 const controls = new OrbitControls(cam3D, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.06;
-controls.maxDistance = 4200;
-controls.minDistance = 45;
+controls.maxDistance = 1250;
+controls.minDistance = 240;
+controls.zoomSpeed = 0.32;
 controls.maxPolarAngle = Math.PI * 0.495;
 controls.addEventListener('start', () => { camAnim = null; });
 
