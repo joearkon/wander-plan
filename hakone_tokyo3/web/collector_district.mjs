@@ -48,7 +48,10 @@ function gradeValley(city,dem){
         const a=indices?indices.getX(j):j,b=indices?indices.getX(j+1):j+1,c=indices?indices.getX(j+2):j+2;
         sample.set((p.getX(a)+p.getX(b)+p.getX(c))/3,(p.getY(a)+p.getY(b)+p.getY(c))/3,
           (p.getZ(a)+p.getZ(b)+p.getZ(c))/3).applyMatrix4(o.matrixWorld);
-        if(sample.x<dry.west||sample.x>dry.east||sample.z<dry.north||sample.z>dry.south)keep.push(a,b,c);
+        const outsideCourts=sample.x<dry.west||sample.x>dry.east||sample.z<dry.north||sample.z>dry.south;
+        const inServiceBlocks=sample.x>=-2335&&sample.x<=-1450&&sample.z>=600&&sample.z<=1137;
+        const replacedRoad=inServiceBlocks&&/^SM_(Context_Centerlines|OSM_Hakone_Roads)/.test(o.name);
+        if(outsideCourts&&!replacedRoad)keep.push(a,b,c);
       }
       if(keep.length!==n)g.setIndex(keep);
     }
@@ -120,23 +123,54 @@ function prepareCourts(city,meta){
   const terrain=city.getObjectByName('SM_GSI_Hakone_Terrain').material;
   const previous=terrain.onBeforeCompile,key=terrain.customProgramCacheKey();
   const centers=meta.collectors.map(s=>new T.Vector2(s.receiver[0],s.receiver[2]));
-  terrain.customProgramCacheKey=()=>key+'-six-solar-courts';
+  terrain.customProgramCacheKey=()=>key+'-industrial-precinct-paving';
   terrain.onBeforeCompile=function(shader,renderer){
     previous.call(this,shader,renderer);
     shader.uniforms.collectorCourts={value:centers};
     shader.fragmentShader='uniform vec2 collectorCourts[6];\n'+shader.fragmentShader.replace('#include <alphatest_fragment>',`
       #include <alphatest_fragment>
       vec2 site=landP.xz;
+      // The north service blocks meet the coastal collector terrace at its north gate.
+      float westEdge=mix(-2335.,-2075.,smoothstep(1145.,1250.,site.y));
+      float eastEdge=mix(-1634.,-1450.,smoothstep(620.,710.,site.y));
+      float northEdge=610.+max(0.,-2225.-site.x)*.54;
+      float southEdge=mix(1140.,1324.,smoothstep(-2140.,-2060.,site.x));
+      float boundary=min(min(site.x-westEdge,eastEdge-site.x),min(site.y-northEdge,southEdge-site.y));
+      if(boundary>0.){
+        vec2 footprint=max(fwidth(site),vec2(.025));
+        float stain=texture2D(grain,site/57.).r;
+        float grit=texture2D(grain,site/8.5).b;
+        vec3 paving=vec3(.31,.32,.30)*(.85+.18*stain+.09*grit);
+        float rim=1.-smoothstep(3.,4.,boundary);
+        paving=mix(paving,vec3(.20,.22,.21),rim);
+        float dash=(1.-smoothstep(.26,.26+max(footprint.x,footprint.y),abs(boundary-4.6)))
+                  *step(.4,fract((site.x+site.y)/9.));
+        diffuseColor.rgb=mix(paving,vec3(.50,.385,.16),dash*.7);
+      }
       if(site.x>${dry.west-11}. && site.x<${dry.east+11}. && site.y>830. && site.y<1330.){
         float nearest=1000.;
-        for(int i=0;i<6;i++)nearest=min(nearest,length(site-collectorCourts[i]));
+        vec2 radial=vec2(1.,0.);
+        for(int i=0;i<6;i++){
+          vec2 delta=site-collectorCourts[i];
+          if(length(delta)<nearest){nearest=length(delta);radial=delta;}
+        }
         vec2 sq=abs(site-vec2(${-1504+shoreShift}.,1074.));
         float court=max(sq.x,sq.y);
         if(nearest<30.15 || court<65.1)discard;
         float paved=max(1.-smoothstep(43.,43.6,nearest),1.-smoothstep(69.,69.6,court));
         vec2 noiseUV=site/124.;
         float variation=texture2D(grain,noiseUV).r;
-        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.17,.157)*(.82+.3*variation),paved);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.255,.265,.248)*(.86+.24*variation),paved);
+        float aa=max(.035,fwidth(nearest));
+        float angle=atan(radial.y,radial.x+.0001);
+        float arc=(1.-smoothstep(.20,.20+aa,abs(nearest-46.5)))
+                  *smoothstep(.2,.35,cos(angle*2.-.4));
+        float band=(1.-smoothstep(1.,1.+aa,abs(nearest-41.8)))
+                   *smoothstep(.75,.83,cos(angle*3.+.6));
+        float stripe=smoothstep(.37,.58,fract((radial.x-radial.y)/2.6));
+        vec3 paint=vec3(.55,.34,.075)*(.76+.34*variation);
+        diffuseColor.rgb=mix(diffuseColor.rgb,paint,arc*.84);
+        diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.048,.055,.06),paint,stripe),band*.9);
       }`);
   };
 }

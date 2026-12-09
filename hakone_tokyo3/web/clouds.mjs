@@ -7,7 +7,8 @@ varying vec2 uvSky;
 uniform sampler3D field;
 uniform mat4 basis,inv;
 uniform vec3 eye,light,horizon,zenith,shade,lit;
-uniform float clock,cover,solar;
+uniform float clock,cover,solar,evening;
+uniform vec3 settingSun;
 float noiseAt(vec3 p){return texture(field,p).r;}
 float shape(vec3 p){
  float h=(p.y-3.05)/1.75;
@@ -17,14 +18,17 @@ float shape(vec3 p){
 }
 void main(){
  vec3 rd=normalize(mat3(basis)*(inv*vec4(uvSky*2.-1.,1.,1.)).xyz);
- float angle=distance(rd,light);
+ vec3 discDirection=mix(light,normalize(settingSun-eye),evening);
+ float angle=distance(rd,discDirection);
  vec3 sky=mix(horizon,zenith,1.-exp(-max(rd.y,0.)*7.));
  float sunlight=solar*smoothstep(-.005,.01,light.y);
  vec3 halo=mix(vec3(1.,.73,.43),vec3(.94,.94,.86),smoothstep(.04,.43,light.y));
  sky=mix(sky,halo,sunlight*(.19*exp(-angle*7.)+.28*exp(-angle*46.)));
  float aa=clamp(fwidth(angle)*.55,.0003,.002);
- float disk=1.-smoothstep(.00465-aa,.00465+aa,angle);
- sky=mix(sky,vec3(1.,.99,.91),sunlight*disk);
+ float radius=mix(.00465,.012,evening);
+ float disk=1.-smoothstep(radius-aa,radius+aa,angle);
+ sky+=evening*(vec3(1.75,.23,.014)*exp(-angle*9.)+vec3(3.2,1.1,.09)*exp(-angle*45.));
+ sky=mix(sky,mix(vec3(1.,.99,.91),vec3(7.,4.8,1.8),evening),sunlight*disk);
  float nearT=(3.05-eye.y)/max(.001,rd.y);
  float farT=min(72.,(4.8-eye.y)/max(.001,rd.y));
  vec3 sum=vec3(0.);float trans=1.;
@@ -58,17 +62,18 @@ const palettes={
  violetRim:['ad86b6','444a92','695885','c7a5c4',1],
  rimDawn:['efbf95','596287','776e8a','ffdaa1',1],
  dawn:['c0d6e1','366faf','8697af','ffebc9',.85],
- sunset:['ff983f','582653','743754','ffc887',1],
+ sunset:['912008','641909','52120b','fb6618',1],
  blue:['a097bd','313d88','414878','afacda',0],
  midnight:['172b40','040914','0b1320','344257',0],
  night:['45557f','111936','202847','59658b',0]
 };
-export function clouds(renderer,scene,camera,sun){
- const u={};for(const k of ['field','basis','inv','clock','cover','solar'])u[k]={value:null};
+export function clouds(renderer,scene,camera,sun,settingSun){
+ const u={};for(const k of ['field','basis','inv','clock','cover','solar','evening'])u[k]={value:null};
  const names=['horizon','zenith','shade','lit'];
- for(const k of ['eye','light',...names])u[k]={value:new T.Vector3()};
+ for(const k of ['eye','light','settingSun',...names])u[k]={value:new T.Vector3()};
  for(const p of Object.values(palettes))for(let i=0;i<4;i++)p[i]=new T.Vector3(...p[i].match(/../g).map(x=>parseInt(x,16)/255));
- const rt=new T.WebGLRenderTarget(1,1,{depthBuffer:false});
+ u.settingSun.value.fromArray(settingSun).multiplyScalar(.001); // World coordinates in the cloud volume (kilometres).
+ const rt=new T.WebGLRenderTarget(1,1,{depthBuffer:false,type:renderer.extensions.has('EXT_color_buffer_float')?T.HalfFloatType:T.UnsignedByteType});
  const skyScene=new T.Scene(),geo=new T.PlaneGeometry(2,2);
  function quad(parent,fragmentShader,uniforms){
   const mesh=new T.Mesh(geo,new T.ShaderMaterial({vertexShader,fragmentShader,uniforms,depthWrite:false,depthTest:false}));
@@ -98,6 +103,7 @@ export function clouds(renderer,scene,camera,sun){
   v.eye.value.copy(cam.position).multiplyScalar(.001);
   const [a,b,f]=api.blend||[tod,tod,0];
   names.forEach((n,i)=>u[n].value.lerpVectors(palettes[a][i],palettes[b][i],f));
+  u.evening.value=T.MathUtils.lerp(Number(a==='sunset'),Number(b==='sunset'),f);
   u.solar.value=T.MathUtils.lerp(palettes[a][4],palettes[b][4],f);
   u.light.value.subVectors(sun.position,sun.target.position).normalize();
   
@@ -148,6 +154,7 @@ export function clouds(renderer,scene,camera,sun){
   
   const [a,b,f]=api.blend||[tod,tod,0];
   names.forEach((n,i)=>u[n].value.lerpVectors(palettes[a][i],palettes[b][i],f));
+  u.evening.value=T.MathUtils.lerp(Number(a==='sunset'),Number(b==='sunset'),f);
   u.solar.value=T.MathUtils.lerp(palettes[a][4],palettes[b][4],f);
   u.clock.value=api.time;u.cover.value=api.cover;
   const previous=renderer.getRenderTarget(),shadows=renderer.shadowMap.enabled;

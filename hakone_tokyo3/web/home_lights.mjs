@@ -12,13 +12,13 @@ export function homeType(name){
 }
 export const homeLight={value:0},centralRetraction={value:0};
 export const roomDensityScale={value:1};
-const occupancy={night:1.18,sunset:.75};
+const occupancy={night:1.18,sunset:.48};
 export function roomDensity(tod,blend){
  if(!blend)return occupancy[tod]??1;
  const [from,to,t]=blend;
  return (occupancy[from]??1)*(1-t)+(occupancy[to]??1)*t;
 }
-const power={day:0,violetRim:0,rimDawn:0,dawn:0,sunset:.52,blue:.88,night:1,midnight:.48};
+const power={day:0,violetRim:0,rimDawn:0,dawn:0,sunset:.28,blue:.88,night:1,midnight:.48};
 export function lightLevel(tod,blend){
  if(!blend)return power[tod]??0;
  const [a,b,f]=blend;return power[a]*(1-f)+power[b]*f;

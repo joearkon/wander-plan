@@ -214,8 +214,10 @@ float jointCity(float p,float w){
  float clouds=.72*texture2D(wearCity,ray).r+.28*texture2D(wearCity,ray*2.6).r;
  #if MOVING == 1
  float vapor=skyCloud(actualCity*.001,R);
- clouds=.39+vapor*.29;
+ #else
+ float vapor=smoothstep(.43,.74,clouds);
  #endif
+ clouds=.39+vapor*.29;
  float ridge=.033+.046*sin(R.x*19.)+.015*sin(R.z*71.);
  float fade=smoothstep(ridge-.035,ridge+.04,R.y);
  vec3 refl=mix(vec3(.065,.111,.148),mix(vec3(.25,.56,.95),vec3(1.2),smoothstep(.48,.70,clouds)),fade);
@@ -245,7 +247,7 @@ float jointCity(float p,float w){
  float frame=max(jointCity(u/2.6,.012),jointCity(P.y/3.5,.009));
  outgoingLight+=refl*skyCity*(.73+.72*fres+hero*.71)*(1.-smoothstep(.45,.82,up))*(1.-.72*old)*(.86+.21*wear.g)*contact;
  // The signature mirror reflects the sky, not the generic room lights.
- #if MOVING == 1
+ // Fixed ribbons and lift facades share this sky and sunlight response.
  {
    float day=smoothstep(.58,2.55,powerCity);
    float warmth=smoothstep(.29,.59,tintSun.r-tintSun.b)*day;
@@ -267,7 +269,6 @@ float jointCity(float p,float w){
      outgoingLight=reflected*contact+.075*(outgoingLight-totalEmissiveRadiance)+totalEmissiveRadiance;
    }
  }
- #endif
  outgoingLight*=1.-.32*frame;
  #endif
  #include <opaque_fragment>`);

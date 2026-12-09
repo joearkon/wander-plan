@@ -43,7 +43,7 @@ import {refineDistantPeak} from './fuji.mjs';
 import {landscape} from './landscape.mjs?v=036b';
 import {markPlots} from './eva_plots.mjs?v=036';
 import {stitchGround} from './ground_seam.mjs?v=033b';
-import {finishCity} from './city_finish.mjs?v=armor-edges1';
+import {finishCity} from './city_finish.mjs?v=shared-glass1';
 import {transit} from './civic.mjs?v=043';
 import {cityLife} from './city_life.mjs?v=old-shops1';
 import {schoolSlope} from './school_slope.mjs?v=actor-shadow1';
@@ -59,7 +59,9 @@ import {installRidgeLine} from './ridge_power.mjs?v=terrain-feet1';
 import {installFacadeNumbers} from './facade_numbers.mjs';
 import {batchLiftGeometry} from './moving_city.mjs?v=thick-armor1';
 import {installCollectors} from './solar.mjs';
-import {placeCollectorDistrict} from './collector_district.mjs';
+import {collectorSkyline} from './collector_skyline.mjs?v=central-paving2';
+import {placeCollectorDistrict} from './collector_district.mjs?v=plaza-tone2';
+import {addLakeMist} from './lake_mist.mjs?v=open-water4';
 import {extendLakeInlet} from './lake_inlet.mjs';
 import {dawnSample} from './dawn_demo.mjs';
 import {stagedRise,clamp,liftSample,constrainCamera,groundAt} from './lift.mjs?v=041';
@@ -106,6 +108,7 @@ SHOTS.neighborhood={zh:'固定街区 · 屋顶与林带',en:'Neighborhood roofs'
 SHOTS.westcrowns={zh:'左翼楼群 · 桁架',en:'Western roof trusses',p:[770,1030,710],t:[230,793,457],mm:48,n:['左翼升降楼的开放桁架。','Open roof trusses.']};
 SHOTS.crowns={zh:'右侧楼群 · 楼冠',en:'Eastern crowns',p:[1080,1055,-210],t:[478,835,-434],mm:53,n:['查看斜切楼冠、开放桁架和分层设备。','Roof silhouette study.']};
 SHOTS.roof={zh:'双塔 · 退台肩部',en:'Central roof equipment',p:[285,1220,115],t:[-100,1005,-80],mm:64,n:['近看退台屋顶、设备箱与风机。楼体高度和设备尺度仍是建模推演。','Inspect stepped crowns, service cabinets and roof fans. Dimensions remain an architectural study.']};
+SHOTS.basinRidge={zh:'山脊 · 盆地远眺',en:'Basin ridge panorama',p:[2812,1330,437],t:[-80,895,-710],mm:43,n:['从金时山侧越过近坡，向盆地左侧的中央楼群远眺。','Look across the near ridge toward the towers on the left of the basin.']};
 SHOTS.park_lake={zh:'04 · 湖岸广角',en:'Park and lake',p:[2202,1121.34,350],t:[-80,784,585],mm:27,n:['左侧为湖岸集光楼，右侧为中央楼群。','Lake district and central skyline.']};
 SHOTS.oldstreet={zh:'旧街望新城 · 构图推演',en:'Old street skyline',p:[-363,655.2,1062],t:[-335,791,52],mm:92,n:['按动画构图重建中央区边缘街道，与湖东南岸 02 分开。','Inferred street at the central district edge, separate from Area 02.']};
 SHOTS.annex={zh:'G · 附楼与平台近景',en:'Lift terrace details',p:[-9,806,-109],t:[84,661,-196],mm:43,n:['切角、错层屋顶与平台分缝。','Chamfered annexes and deck panels.']};
@@ -144,7 +147,7 @@ SHOTS.misatoPortal={...SHOTS.misatoDepot,zh:'美里 · 山洞入口',en:'Misato 
 SHOTS.reiCorridor={...SHOTS.reiDoor,zh:'06 · 四层外廊',en:'Fourth-floor gallery'};
 SHOTS.oldtownMap={...SHOTS.oldtown,p:[1250,1530,8680],zh:'02 · 旧市区鸟瞰',en:'02 · Old town map'};
 const districtViews=['hillside','park','misato','residential','school','newcity','watercity','oldtown','collectors'];
-const MOODS={day:{zh:'日间',en:'Day',sky:'#9bc9e4',fog:23500,sun:'#fff8ec',power:3.15,hemi:1.95,exp:1.0,pos:[-2300,4200,1900]},dawn:{zh:'清晨',en:'Early morning',sky:'#aacbdc',fog:21000,sun:'#ffdbab',power:3.3,hemi:1.45,exp:1.0,pos:[3100,1600,250]},sunset:{zh:'夕照',en:'Sunset',sky:'#c99384',fog:16500,sun:'#ffab62',power:3.4,hemi:1.18,exp:.92,pos:[-3300,1100,540]},blue:{zh:'蓝调',en:'Blue',sky:'#5b7488',fog:11000,sun:'#c1d2f5',power:1.3,hemi:1.8,exp:.94,pos:[-2300,2900,1800]},midnight:{zh:'深夜',en:'Midnight',sky:'#091522',fog:8200,sun:'#93b9d9',power:.28,hemi:.28,exp:.75,pos:[-2300,1900,-1800]},night:{zh:'夜晚',en:'Night',sky:'#263d51',fog:10000,sun:'#aec7e2',power:.53,hemi:.68,exp:.94,pos:[-2300,3500,1800]}};
+const MOODS={day:{zh:'日间',en:'Day',sky:'#9bc9e4',fog:23500,sun:'#fff8ec',power:3.15,hemi:1.95,exp:1.0,pos:[-2300,4200,1900]},dawn:{zh:'清晨',en:'Early morning',sky:'#aacbdc',fog:21000,sun:'#ffdbab',power:3.3,hemi:1.45,exp:1.0,pos:[3100,1600,250]},sunset:{zh:'夕照',en:'Sunset',sky:'#b15337',fog:11500,sun:'#ffac50',power:6.2,hemi:.84,exp:.98,pos:[-2150,1068,708]},blue:{zh:'蓝调',en:'Blue',sky:'#5b7488',fog:11000,sun:'#c1d2f5',power:1.3,hemi:1.8,exp:.94,pos:[-2300,2900,1800]},midnight:{zh:'深夜',en:'Midnight',sky:'#091522',fog:8200,sun:'#93b9d9',power:.28,hemi:.28,exp:.75,pos:[-2300,1900,-1800]},night:{zh:'夜晚',en:'Night',sky:'#263d51',fog:10000,sun:'#aec7e2',power:.53,hemi:.68,exp:.94,pos:[-2300,3500,1800]}};
 const renderer=new THREE.WebGLRenderer({antialias:true,logarithmicDepthBuffer:true,preserveDrawingBuffer:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.setSize(innerWidth,innerHeight);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;$('#canvas-wrap').append(renderer.domElement);
@@ -192,27 +195,30 @@ silhouetteGrade.enabled=false;composer.addPass(silhouetteGrade);
 composer.addPass(new OutputPass());
 const hemi=new THREE.HemisphereLight('#eaf3f7','#6f736b',2.2);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#fff4dc',3.2);sun.castShadow=true;sun.shadow.mapSize.set(3072,3072);sun.shadow.camera.left=-1650;sun.shadow.camera.right=1650;sun.shadow.camera.top=1600;sun.shadow.camera.bottom=-1600;sun.shadow.camera.near=100;sun.shadow.camera.far=10000;sun.shadow.bias=-.0005;sun.shadow.normalBias=2.4;sun.target.position.set(0,650,0);scene.add(sun,sun.target);
+const sunsetBounce=new THREE.DirectionalLight('#ffa552',.76);
+sunsetBounce.position.set(-.22,.17,.96);
+sunsetBounce.visible=false;scene.add(sunsetBounce);
 // Inferred low western sun for the park sunset composition.
 const sunsetSky=new THREE.Mesh(new THREE.SphereGeometry(21000,48,24),new THREE.ShaderMaterial({
- side:THREE.BackSide,depthWrite:false,depthTest:false,
+ side:THREE.BackSide,depthWrite:false,depthTest:false,uniforms:{settingSun:{value:new THREE.Vector3(...MOODS.sunset.pos)}},
  vertexShader:`varying vec3 ray;void main(){ray=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
- fragmentShader:`varying vec3 ray;void main(){
- vec3 d=normalize(ray);float a=distance(d,normalize(vec3(-1.,.047,.16)));
- vec3 c=mix(vec3(1.,.43,.12),vec3(.36,.12,.28),smoothstep(.01,.32,d.y));
- c+=vec3(1.,.8,.35)*(.66*exp(-a*8.)+.65*exp(-a*34.)+1.-smoothstep(.011,.013,a));
+ fragmentShader:`varying vec3 ray;uniform vec3 settingSun;void main(){
+ vec3 d=normalize(ray);float a=distance(d,normalize(settingSun-cameraPosition));
+ vec3 c=mix(vec3(.69,.169,.035),vec3(.42,.094,.035),smoothstep(.01,.32,d.y));
+ c+=vec3(1.75,.23,.014)*exp(-a*9.)+vec3(3.2,1.1,.09)*exp(-a*45.)+vec3(7.,4.8,1.8)*(1.-smoothstep(.011,.013,a));
  gl_FragColor=vec4(c,1.);}`
 }));
-import {homeType,roomGrid,litHomes,lightLevel,homeLight,centralRetraction,roomDensityScale,roomDensity} from './home_lights.mjs?v=027';
-import {clouds} from './clouds.mjs?v=038';
+import {homeType,roomGrid,litHomes,lightLevel,homeLight,centralRetraction,roomDensityScale,roomDensity} from './home_lights.mjs?v=ridge-sunset1';
+import {clouds} from './clouds.mjs?v=ridge-sunset3';
 
 const sunDay=hakoneSunDay();
 const skyDirection=new THREE.Vector3();
 function aimSun(moodId,minutes=sunDay[moodId==='day'?'noon':moodId]){
- if(Number.isFinite(minutes))skyDirection.fromArray(sunDay.direction(minutes));
+ if(moodId!=='sunset' && Number.isFinite(minutes))skyDirection.fromArray(sunDay.direction(minutes));
  else skyDirection.fromArray(MOODS[moodId].pos).sub(new THREE.Vector3(0,650,0)).normalize();
  sun.position.copy(sun.target.position).addScaledVector(skyDirection,4800);
 }
-const cloudSky=clouds(renderer,scene,camera,sun);
+const cloudSky=clouds(renderer,scene,camera,sun,MOODS.sunset.pos);
 const streetSky=new THREE.Mesh(sunsetSky.geometry,new THREE.ShaderMaterial({
  side:THREE.BackSide,depthWrite:false,vertexShader:sunsetSky.material.vertexShader,
  fragmentShader:`varying vec3 ray;
@@ -461,7 +467,20 @@ function buildSignals(towers){
  }`});
  const points=new THREE.Points(geometry,material);
  points.frustumCulled=false;scene.add(points);
+ const beaconMaterials=new Set();
+ let lastDaylight;
  return {count:lamps.length,update(){
+  const daylight=state.tod==='day';
+  if(daylight!==lastDaylight){
+   if(lastDaylight===undefined)scene.traverse(object=>{
+    const material=object.material;
+    if(material && ['Red beacon','Red obstruction lights'].includes(material.name))beaconMaterials.add(material);
+   });
+   for(const material of beaconMaterials)material.visible=!daylight;
+   points.visible=!daylight;
+   lastDaylight=daylight;
+  }
+  if(daylight){this.above=0;return;}
   let n=0;
   for(const b of lamps){
    const y=b.y+liftBatch.offsets[b.i];
@@ -950,6 +969,7 @@ async function init(){
     Object.assign(SHOTS.newcity,{p:shifted([-2260,1250,2110]),t:shifted([-1610,795,3780]),mm:39});
   }
   extendLakeInlet(gltf.scene,scene,dem,meta,SHOTS);
+  addLakeMist(gltf.scene.getObjectByName('SM_OSM_Lake_Ashi'),scene,state,cloudSky);
   updateWharf=waterfrontWorkshop(scene,meta.inletOutline,dem,qa.has("wharf")?SHOTS.watercity:null,qa.get("wharf")==="ground",equipment);updateWharf(0);
   registerBench(dem,meta,SHOTS,qa.has('garden'));
   const parkCut=cutParkRoad(gltf.scene,meta.drive,dem);
@@ -1046,6 +1066,7 @@ async function init(){
   const mounts=await fetch("/models/facade-mounts.json").then(r=>r.json());
   const wi=meta.towers.findIndex(t=>t.label==='A');
   const west=await loader.loadAsync('/models/west-towers.glb');
+  collectorSkyline(scene,(x,z)=>groundAt(dem,x,z),west.scene,meta.collectors);
   installWestTowers(liftMeshes[wi],meta.towers[wi],west.scene,mounts[wi]);
   const hi=meta.towers.findIndex(t=>t.label==='H');
   installHInfill(liftMeshes[hi],meta.towers[hi],mounts[hi]);
@@ -1101,6 +1122,7 @@ async function init(){
   label([-100,1065,-220],'升降中央区','Retractable central district','plan');label(meta.lookout.map((v,i)=>i===1?v+6:v),'金时山侧 · 展望','Kintoki-side lookout','hillside');label([498,760,-584],`${meta.towers.length}组升降地块`,`${meta.towers.length} lift blocks`,'mechanism');
  
   await nextLoadingStep();
+
   constructionYard(scene,(x,z)=>groundAt(dem,x,z));
   updateFinish=await finishCity(scene,liftBatch,hatchBatch,sun,cloudSky,g2.scene);
   import('./lake.mjs?v=038c').then(({lake})=>lake(city.getObjectByName('SM_OSM_Lake_Ashi'),sun,cloudSky,state)).catch(e=>console.warn('Lake material unavailable',e));
@@ -1193,9 +1215,11 @@ function animate(now){requestAnimationFrame(animate);renderer.info.reset();const
  if(state.ready)solar?.tick?.(state.demoPaused?0:dt);sunsetSky.visible=state.tod==='sunset';
  streetSky.visible=state.preset==="oldstreet"&&state.tod==="day";streetSky.position.copy(camera.position);
  sunsetSky.position.copy(camera.position);
- hemi.color.set(sunsetSky.visible?'#e6d7cd':'#eaf3f7');
+ sunsetBounce.visible=sunsetSky.visible;
+ hemi.groundColor.set(sunsetSky.visible?'#a16a50':'#6f736b');
+ hemi.color.set(sunsetSky.visible?'#e6b79d':'#eaf3f7');
  if(scene.fog){
-  scene.fog.near=dawnRun&&dawnRun.elapsed<7?230:5000;
+  scene.fog.near=dawnRun&&dawnRun.elapsed<7?230:state.tod==='sunset'?750:5000;
   if(!state.demo&&!cloudSky.blend){const light=MOODS[state.tod];scene.fog.color.set(light.sky);scene.fog.far=light.fog;}
  }
  roomDensityScale.value=roomDensity(state.tod==='midnight'?'night':state.tod,cloudSky.blend);
@@ -1207,7 +1231,7 @@ function animate(now){requestAnimationFrame(animate);renderer.info.reset();const
  updatePerimeter?.spin(dt);updateWharf?.(equipment.progress(state.perimeter)*equipment.group.shore.value,dt);updateHill?.(equipment.progress(state.perimeter),dt);const pin=equipment.tracked;if(pin&&Number.isFinite(pin[2])){
   const delta=new THREE.Vector3(pin[0],pin[2],pin[1]).sub(controls.target);
   camera.position.add(delta);controls.target.add(delta);camera.lookAt(controls.target);
- }updateMap?.(state,camera,controls.target);updateTransit?.(dt,state.p);updateSubway?.(dt);updateCommute?.(dt,state.p,camera);updateLife?.(dt,state.p,homeLight.value,state.demo);updateVaults?.(state.p,dt,sun.intensity);updateFinish?.(state.tod);signals?.update();if(liftBatch)liftBatch.windowLight.value=(silhouetteGrade.enabled||state.tod==="day"||state.tod==="dawn")?0:state.tod==="sunset"?.65:1.45*(1-THREE.MathUtils.smoothstep(sun.intensity,1,3));dust?.tick(dt,/night|blue/.test(state.tod));lens.frame(1);composer.render();
+ }updateMap?.(state,camera,controls.target);updateTransit?.(dt,state.p);updateSubway?.(dt);updateCommute?.(dt,state.p,camera);updateLife?.(dt,state.p,homeLight.value,state.demo);updateVaults?.(state.p,dt,sun.intensity);updateFinish?.(state.tod);signals?.update();if(liftBatch)liftBatch.windowLight.value=(silhouetteGrade.enabled||state.tod==="day"||state.tod==="dawn")?0:state.tod==="sunset"?.27:1.45*(1-THREE.MathUtils.smoothstep(sun.intensity,1,3));dust?.tick(dt,/night|blue/.test(state.tod));lens.frame(1);composer.render();
  if(state.ready && firstCityFrame){
   firstCityFrame=false;
   finishLoadingStep();
